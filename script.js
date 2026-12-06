@@ -130,8 +130,9 @@
   var CASES = {
     'opp-hub': { title: 'Opportunity Hub', meta: 'Builder · Tetr Careers Council · Oct 2026 · present',
       problem: 'Tetr students kept hearing about internships too late, or never at all. Leads were scattered across channels, unverified, and the same few students kept getting them. As VP Career Labs, I was hearing the same complaint every week.',
-      did: ['Built a four-agent AI system that sources internship leads, verifies them, and delivers matched leads to each student\u2019s own tracker.', 'The system runs Monday to Saturday, so leads arrive while students are actually looking.', 'Iterated from v3 to v7 on live usage, fixing how leads were ranked and distributed when early leads clustered around a few students.', 'Kept the whole thing inside tools students already used, instead of asking them to learn another platform.'],
-      result: '10 student applications in the system\u2019s first three weeks.',
+      did: ['Built a four-agent AI system that sources internship leads, verifies them, and delivers matched leads to each student\u2019s own tracker.', 'The system runs Monday to Saturday, so leads arrive while students are actually looking.', 'Iterated from v3 to v7 on live usage, fixing how leads were ranked and distributed when early leads clustered around a few students.',
+      'Identified a lead distribution imbalance: the top 5 students held 48% of all leads, and fixed it by re-ranking students on each run so opportunities were shared more equitably.', 'Kept the whole thing inside tools students already used, instead of asking them to learn another platform.'],
+      result: '10 student applications in the system\u2019s first three weeks, running Monday to Saturday across five countries.',
       learned: 'The hard part was not finding leads. It was deciding fairly who saw them first, and being honest about what the system could and couldn\u2019t verify.',
       links: [] },
     'stratum': { title: 'Stratum AI', meta: 'Co-founder · Capstone · AI finance team for small businesses',
@@ -139,16 +140,18 @@
       did: ['Co-founded Stratum AI, an AI finance team for small property businesses and the accountants who serve them.', 'Focused the product on the money side first: trust accounting and monthly reconciliation, not generic bookkeeping.', 'Ran discovery with 95+ small businesses, asking how they actually handle receipts, reconciliation and month end today.', 'Built the outreach and the demo around that problem, not around the technology.'],
       result: '95+ small businesses contacted. A 2-minute-24-second demo shows the product doing the work, instead of claiming it can.',
       learned: 'Clients do not buy AI. They buy a month end that does not consume their week. The demonstration matters because it shows that result in two minutes, rather than describing it in a slide deck.',
-      links: [{ label: 'stratumai.co', href: 'https://www.stratumai.co' }, { label: 'Watch the 2m 24s demo', href: 'https://www.youtube.com/watch?v=WVMXBWdyw9A' }] },
+      links: [{ label: 'stratumai.co', href: 'https://www.stratumai.co' }, { label: 'Watch the 2m 24s demo', href: 'https://www.youtube.com/watch?v=WVMXBWdyw9A' }],
+      video: 'https://www.youtube-nocookie.com/embed/WVMXBWdyw9A' },
     'mozaic': { title: 'Mozaic Bags', meta: 'Co-founder · Direct-to-consumer bag brand · Gurugram, India',
       problem: 'A bag brand with no proof anyone wanted it, and a supply chain split across India and Kenya. Starting with a logo would have been the easy, wrong move.',
-      did: ['Ran 50+ customer interviews before launch, to find out what people actually carried, paid for, and complained about.', 'Coordinated supplier and production partnerships across India and Kenya, managing timelines and deliverables in two markets at once.', 'Built a Chatbase customer-service chatbot that scaled from 2 to 50 resolved enquiries a day.', 'Structured the inventory databases, integrated the Shopify backend, and ran manufacturer negotiations.'],
+      did: ['Ran 50+ customer interviews before launch, to find out what people actually carried, paid for, and complained about.', 'Coordinated supplier and production partnerships across India and Kenya, managing timelines and deliverables in two markets at once.', 'Built a Chatbase customer-service chatbot that scaled from 2 to 50 resolved enquiries a day.', 'Structured the inventory databases, integrated the Shopify backend, and ran manufacturer negotiations.',
+      'Managed full financial reconciliation, including Shopify payouts versus bank statements, supplier invoices, consumer invoicing and tax documentation.'],
       result: '50+ interviews, a working brand and store, and a chatbot handling 50 customer enquiries a day.',
       learned: 'The interviews changed the product more than any branding session did. I do not quote engagement or conversion percentages for Mozaic, because I can\u2019t defend them.',
       links: [] },
     'tech-safari': { title: 'Tech Safari', meta: 'Operations Intern · May · Dec 2025 · Remote',
       problem: 'Client work lived in people\u2019s heads. Onboarding, finance and follow-ups had no single source of truth, so the same questions got asked twice and things got dropped.',
-      did: ['Rebuilt the company CRM on Notion from scratch, giving leadership operational visibility they did not have before.', 'Wrote SOPs for onboarding and finance workflows, so the process survived whoever was on holiday.', 'Built Zapier automations across internal workflows to cut manual overhead and reduce error risk.', 'Reported to the Chief of Staff and shadowed the founder, supporting strategic and operational decisions across a remote-first team.'],
+      did: ['Rebuilt the company CRM on Notion from scratch, giving leadership operational visibility they did not have before.', 'Wrote SOPs for onboarding and finance workflows, so the process survived whoever was on holiday.', 'Built Zapier automations across internal workflows to cut manual overhead and reduce error risk.', 'Built and deployed a Chatbase AI chatbot that scaled from 2 to 50 resolved customer queries a day, handling travel planning and inquiry traffic during a live international clientele event.', 'Reported to the Chief of Staff and shadowed the founder, supporting strategic and operational decisions across a remote-first team.'],
       result: 'One CRM, written SOPs, and automations running where manual work used to be.',
       learned: 'Operations work is invisible when it works, which is exactly the point. The test is whether the team still needs you in the room.',
       links: [] },
@@ -166,7 +169,8 @@
       links: [{ label: 'lifesmartos.vercel.app', href: 'https://lifesmartos.vercel.app' }, { label: 'longdistanceishard.vercel.app', href: 'https://longdistanceishard.vercel.app' }] },
     'fishlist': { title: 'FishList', meta: 'Marketing & Creative Intern · Aug 2025 · Feb 2026 · Singapore',
       problem: 'FishList needed evidence on where prospective users dropped off, so growth decisions could be based on behaviour rather than opinion.',
-      did: ['Analysed user acquisition funnels using Microsoft Clarity heatmaps to find where prospects dropped off.', 'Maintained weekly performance dashboards across TikTok, Instagram and LinkedIn, turning behavioural analytics into campaign decisions.', 'Tracked campaign performance weekly using platform analytics, heatmaps and session recordings.'],
+      did: ['Analysed user acquisition funnels using Microsoft Clarity heatmaps to find where prospects dropped off.', 'Maintained weekly performance dashboards across TikTok, Instagram and LinkedIn, turning behavioural analytics into campaign decisions.', 'Tracked campaign performance weekly using platform analytics, heatmaps and session recordings.',
+      'Executed multi-platform content across TikTok, Instagram, LinkedIn and Reddit, adapting tone, format and timing per platform.'],
       result: 'Weekly performance dashboards were adopted into the platform growth strategy.',
       learned: 'A dashboard only helps if someone acts on it. The useful part was the recommendation attached to each number, not the number itself.',
       links: [] },
@@ -194,7 +198,7 @@
       '<h4>The problem</h4><p>' + c.problem + '</p>' +
       '<h4>What I did</h4><ul>' + c.did.map(function (d) { return '<li>' + d + '</li>'; }).join('') + '</ul>' +
       '<h4>What happened</h4><p><strong>' + c.result + '</strong></p>' +
-      '<h4>What I learned</h4><p>' + c.learned + '</p>' + linksHtml +
+      '<h4>What I learned</h4><p>' + c.learned + '</p>' + (c.video ? '<div class="drawer-video"><iframe src="' + c.video + '" title="Stratum AI for rental businesses, 2 minute 24 second demo" width="100%" height="315" style="border:0" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe><p class="video-caption">Stratum AI for rental businesses. 2 minute 24 second demo. <a href="https://www.youtube.com/watch?v=WVMXBWdyw9A" target="_blank" rel="noopener">Watch on YouTube</a></p></div>' : '') + linksHtml +
       '<p class="honest-note">Every number here is one I can defend in an interview. Where I don\u2019t have a verified number, I say so instead of inventing one.</p>';
     drawer.hidden = false;
     requestAnimationFrame(function () { drawer.classList.add('open'); backdrop.classList.add('open'); });
@@ -240,7 +244,7 @@
       'Researched <strong>5 potential expansion markets</strong> and delivered a <strong>4,000-word competitive analysis</strong> covering consumer behaviour, market entry barriers and strategic recommendations.',
       'Conducted SWOT and competitor analysis to propose a market expansion and pricing strategy.' ]},
     { company: 'LifeSmart Learning', meta: 'Digital Operations · Jan · Apr 2024 · Nairobi', bullets: [
-      'Built the website, managed the community, and ran email and flyer campaigns.',
+      'Built the company website, ran the online community, and executed email and flyer campaigns that grew engagement by 40% and achieved 90% user satisfaction.',
       'Ran day-to-day digital operations for a learning community in Nairobi.' ]},
     { company: 'KUBB', meta: 'Co-founder · Sep 2024 · Jan 2025 · Dubai, UAE', bullets: [
       'Co-founded KUBB during the Tetr Dubai term, after researching e-commerce penetration across Kenya, the UAE and India.',

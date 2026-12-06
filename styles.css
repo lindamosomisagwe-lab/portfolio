@@ -226,6 +226,7 @@ a{color:inherit}
 .drawer-content h4{font-family:var(--display);font-weight:600;margin:20px 0 6px}
 .drawer-content ul{padding-left:20px;display:grid;gap:8px}
 .drawer-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.drawer-video{margin-top:20px}.drawer-video iframe{width:100%;height:315px;border:3px solid var(--ink);border-radius:var(--radius);display:block}.drawer-video .video-caption{font-size:.9rem;color:var(--ink-2);margin-top:8px}
 .honest-note{margin-top:20px;font-size:.88rem;color:var(--ink-2);border-top:2px solid var(--line);padding-top:14px}
 .lightbox{position:fixed;inset:0;background:rgba(22,19,14,.92);z-index:170;display:flex;align-items:center;justify-content:center;padding:24px}
 .lightbox[hidden]{display:none}
