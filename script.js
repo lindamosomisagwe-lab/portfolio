@@ -524,3 +524,76 @@
   render(0);
   onScroll();
 })();
+
+/* ---------- glass folder cards: vanilla translation of the
+   21st.dev Glass Folder Cards component. Rest closed, hover leans
+   the glass and lifts the files, click opens and the files rise
+   and fan. Files are buttons that open the case-study drawer. ---------- */
+(function () {
+  'use strict';
+  var folders = Array.prototype.slice.call(document.querySelectorAll('.gf'));
+  if (!folders.length) return;
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function setOpen(folder, open) {
+    folder.toggleAttribute('data-open', open);
+    var hit = folder.querySelector('.gf-hit');
+    if (hit) hit.setAttribute('aria-expanded', open ? 'true' : 'false');
+    folder.querySelectorAll('.gf-sheet').forEach(function (sheet) {
+      sheet.setAttribute('tabindex', open ? '0' : '-1');
+    });
+  }
+  function closeAll(except) {
+    folders.forEach(function (f) { if (f !== except) setOpen(f, false); });
+  }
+
+  folders.forEach(function (folder) {
+    var hit = folder.querySelector('.gf-hit');
+    if (hit) {
+      hit.addEventListener('click', function () {
+        var willOpen = !folder.hasAttribute('data-open');
+        closeAll(folder);
+        setOpen(folder, willOpen);
+      });
+    }
+    folder.querySelectorAll('.gf-sheet').forEach(function (sheet) {
+      sheet.addEventListener('click', function () { setOpen(folder, false); });
+    });
+    /* pointer parallax, no re-renders */
+    var raf = 0, px = 0, py = 0;
+    function write() {
+      raf = 0;
+      folder.style.setProperty('--gf-px', px.toFixed(3));
+      folder.style.setProperty('--gf-py', py.toFixed(3));
+    }
+    folder.addEventListener('pointermove', function (e) {
+      if (e.pointerType === 'touch' || reduced) return;
+      var r = folder.getBoundingClientRect();
+      px = ((e.clientX - r.left) / r.width) * 2 - 1;
+      py = ((e.clientY - r.top) / r.height) * 2 - 1;
+      if (!raf) raf = requestAnimationFrame(write);
+    });
+    folder.addEventListener('pointerleave', function () {
+      px = 0; py = 0;
+      if (!raf) raf = requestAnimationFrame(write);
+    });
+    /* entrance: assemble the first time the folder is on screen */
+    if (reduced || !('IntersectionObserver' in window)) {
+      folder.classList.add('gf-entered');
+    } else {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) { folder.classList.add('gf-entered'); io.disconnect(); }
+        });
+      }, { threshold: 0.2 });
+      io.observe(folder);
+    }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeAll(null);
+  });
+  document.addEventListener('pointerdown', function (e) {
+    if (!e.target.closest || !e.target.closest('.gf')) closeAll(null);
+  });
+})();

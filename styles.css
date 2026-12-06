@@ -405,3 +405,101 @@ a{color:inherit}
   .scroller-slide img{object-position:center top}
   .scroller-hint{display:none}
 }
+
+/* ---------- glass folder cards: vanilla translation of the
+   21st.dev Glass Folder Cards component. One folder per case
+   study. Back panel holds the real brand art or a clean palette
+   tile, files are real deliverables, the frosted front panel is
+   hinged on its bottom edge. No generated marble art, no stock. ---------- */
+.folder-grid{align-items:start}
+.gf{--gf-px:0;--gf-py:0;--gf-hinge:0deg;--gf-lift:42px;--gf-spread:0px;--gf-fan:0deg;--gf-stack:15px;
+  --gf-ease:cubic-bezier(.2,.8,.2,1);--gf-spring:cubic-bezier(.34,1.36,.5,1);
+  position:relative;width:340px;max-width:100%;margin:0 auto;isolation:isolate;
+  font-family:var(--sans);-webkit-tap-highlight-color:transparent}
+.gf:hover,.gf:focus-within{--gf-hinge:-11deg;--gf-lift:-34px;--gf-spread:8px;--gf-fan:1.4deg;--gf-stack:10px}
+.gf[data-open]{--gf-hinge:-24deg;--gf-lift:-96px;--gf-spread:40px;--gf-fan:5deg;--gf-stack:30px}
+.gf-stage{position:relative;width:340px;max-width:100%;height:326px;margin:0 auto;
+  transform:perspective(1400px) rotateX(calc(var(--gf-py) * -3deg)) rotateY(calc(var(--gf-px) * 4deg));
+  transition:transform .9s var(--gf-ease)}
+.gf-shadow{position:absolute;left:36px;right:36px;bottom:0;height:56px;border-radius:40px;
+  background:rgba(16,18,24,.3);filter:blur(22px);transform:translateX(calc(var(--gf-px) * -8px));
+  transition:transform .9s var(--gf-ease)}
+.gf-back{position:absolute;left:0;top:54px;width:340px;height:272px;overflow:hidden;
+  clip-path:path("M0 56A22 22 0 0 1 22 34L146 34C170 34 172 0 198 0L318 0A22 22 0 0 1 340 22L340 250A22 22 0 0 1 318 272L22 272A22 22 0 0 1 0 250Z");
+  background:linear-gradient(180deg,#f3f3f4 0%,#e3e3e6 100%)}
+.gf-back-brand{display:flex;align-items:center;justify-content:center;background:#FAF6EF}
+.gf-back-mozaic{background:#fff}
+.gf-art-img{width:72%;height:auto;max-height:72%;object-fit:contain;
+  transform:translate(calc(var(--gf-px) * -7px),calc(var(--gf-py) * -6px)) scale(1.02);
+  transition:transform 1.1s var(--gf-ease)}
+.gf-back-mozaic .gf-art-img{width:64%}
+.gf-back.tile-forest{background:linear-gradient(180deg,#1B4332,#0E2A1F);color:#F5EFE3}
+.gf-back.tile-orange{background:linear-gradient(180deg,#C1440E,#8F2F08);color:#FFF6E3}
+.gf-back.tile-peach{background:linear-gradient(180deg,#F6D9C4,#FBE9DF);color:#1C1A17}
+.gf-back.tile-deep{background:linear-gradient(180deg,#0E2A1F,#1B4332);color:#F5EFE3}
+.gf-back.tile-gold{background:linear-gradient(180deg,#F2B705,#D99A06);color:#1C1A17}
+.gf-tile-mark{position:absolute;left:28px;top:78px;font-family:var(--serif);font-size:4.6rem;font-weight:600;line-height:1;opacity:.92}
+.gf-tile-word{position:absolute;left:28px;bottom:92px;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+.gf-files{position:absolute;inset:0;z-index:5;pointer-events:none;clip-path:inset(-400px -400px 10px -400px)}
+.gf-sheet{all:unset;box-sizing:border-box;position:absolute;left:34px;top:150px;width:272px;height:184px;
+  border-radius:16px;overflow:hidden;cursor:pointer;pointer-events:auto;
+  background:linear-gradient(180deg,#fff 0%,#f2f2f0 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 0 0 .5px rgba(0,0,0,.1),0 10px 26px -8px rgba(10,12,20,.28);
+  transform-origin:50% 100%;
+  transform:translate(calc(var(--gf-slot) * var(--gf-spread)),calc(var(--gf-lift) + var(--gf-depth) * var(--gf-stack) * -1)) rotate(calc(var(--gf-slot) * var(--gf-fan)));
+  transition:transform .75s var(--gf-spring) calc(var(--gf-depth) * 40ms),box-shadow .4s var(--gf-ease)}
+.gf[data-open] .gf-sheet:hover,.gf[data-open] .gf-sheet:focus-visible{
+  transform:translate(calc(var(--gf-slot) * var(--gf-spread)),calc(var(--gf-lift) + var(--gf-depth) * var(--gf-stack) * -1 - 18px)) rotate(calc(var(--gf-slot) * var(--gf-fan) * .6));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 0 0 .5px rgba(0,0,0,.1),0 22px 40px -12px rgba(10,12,20,.42)}
+.gf-sheet:focus-visible{outline:2px solid #4c8dff;outline-offset:2px}
+.gf-sheet-head{position:absolute;left:14px;right:14px;top:11px;display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.gf-sheet-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12.5px;font-weight:600;color:#18181b}
+.gf-sheet-meta{flex:none;font-family:var(--mono);font-size:10px;color:rgba(24,24,27,.55);white-space:nowrap}
+.gf-lines{position:absolute;left:14px;right:14px;top:44px;display:flex;flex-direction:column;gap:9px}
+.gf-lines i{display:block;height:5px;border-radius:3px;background:rgba(24,24,27,.08)}
+.gf-lines i:first-child{height:9px;margin-bottom:4px;background:rgba(24,24,27,.14)}
+.gf-front{position:absolute;left:0;top:128px;width:340px;height:198px;z-index:10;
+  -webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);
+  clip-path:path("M0 22A22 22 0 0 1 22 0L118 0C144 0 146 32 172 32L318 32A22 22 0 0 1 340 54L340 176A22 22 0 0 1 318 198L22 198A22 22 0 0 1 0 176Z");
+  transform-origin:50% 100%;transform:perspective(760px) rotateX(var(--gf-hinge));
+  transition:transform .8s var(--gf-spring)}
+.gf-tint{position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.5) 42%,rgba(252,252,252,.93) 100%)}
+.gf-hit{all:unset;position:absolute;inset:0;z-index:1;cursor:pointer}
+.gf-hit:focus-visible{outline:2px solid #4c8dff;outline-offset:2px}
+.gf-label{position:absolute;left:28px;bottom:32px;z-index:2;display:flex;flex-direction:column;gap:4px;max-width:200px;pointer-events:none;color:var(--ink)}
+.gf-title{font-family:var(--serif);font-size:1.15rem;font-weight:600;line-height:1.15;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gf-meta{font-family:var(--mono);font-size:.75rem;letter-spacing:.03em;color:var(--ink-2)}
+.gf-tag{position:absolute;right:24px;top:20px;z-index:2;background:rgba(250,246,239,.94);border:1.5px solid var(--ink);border-radius:999px;padding:5px 12px;font-size:.72rem;font-weight:700;letter-spacing:.04em;pointer-events:none}
+.gf-plus{position:absolute;right:22px;bottom:22px;z-index:2;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;
+  color:#fff;background:radial-gradient(120% 90% at 50% 0%,#3a3a3f 0%,#121214 55%,#050506 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 0 0 1px rgba(0,0,0,.75),0 10px 18px -8px rgba(0,0,0,.55);
+  font-size:1.4rem;font-weight:400;line-height:1;pointer-events:none;transition:transform .4s var(--gf-spring)}
+.gf[data-open] .gf-plus{transform:rotate(45deg)}
+.gf .case-body{padding:22px 4px 0}
+.gf:not(.gf-entered) .gf-back{transform:translateY(22px);opacity:0}
+.gf:not(.gf-entered) .gf-sheet{transform:translateY(-120px);opacity:0}
+.gf:not(.gf-entered) .gf-front{transform:translateY(46px);opacity:0}
+.gf-back,.gf-front{transition:transform .8s var(--gf-ease),opacity .9s var(--gf-ease)}
+@media (max-width:400px){
+  .gf,.gf-stage,.gf-back,.gf-front{width:300px}
+  .gf-stage{transform-origin:top left}
+  .gf-sheet{left:14px}
+  .gf-back{clip-path:none;border-radius:22px}
+  .gf-front{clip-path:none;border-radius:22px 22px 0 0}
+}
+@media (prefers-reduced-motion:reduce){
+  .gf-stage{transform:none}
+  .gf-sheet,.gf-front{transition:none}
+}
+
+/* ---------- contact folder: one glass folder in the Contact
+   section. Back panel is Linda's real Junior League photo.
+   The plain contact links below it are the no-JS fallback. ---------- */
+.contact-folder{margin:36px 0 28px;display:flex;flex-direction:column;align-items:center}
+.contact-folder .gf{margin:0 auto}
+.contact-folder .gf-stage{filter:drop-shadow(0 18px 24px rgba(0,0,0,.35))}
+.gf-back-photo{background:#0E2A1F}
+.gf-photo-img{width:100% !important;height:100% !important;object-fit:cover !important;object-position:center 12% !important;max-height:none !important}
+.contact-folder-hint{margin-top:20px;font-size:.9rem;color:rgba(245,239,227,.75);text-align:center}
+.contact-folder .gf-sheet{color:var(--ink)}
+.contact-folder .gf-sheet:visited{color:var(--ink)}
