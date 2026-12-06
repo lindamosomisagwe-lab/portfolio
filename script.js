@@ -1,348 +1,277 @@
-/**
- * Editorial Portfolio Interactive Animations and Layout Scripts
- */
+/* Linda Sagwe portfolio — BOLD, Dec 2026. Vanilla JS, no libraries. */
+(function () {
+  'use strict';
+  var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// Define work database for split screen details
-const WORK_DATABASE = [
-  {
-    company: "Opportunity Hub",
-    role: "Builder · TETR Careers Council",
-    date: "Oct 2026 - Present | Remote",
-    bullets: [
-      "Built a four-agent AI system that sources, verifies and delivers matched internship leads to individual student trackers — running Monday–Saturday for TETR students across <span class='stat-highlight'>5</span> countries.",
-      "Generated <span class='stat-highlight'>10</span> student applications in the system's first three weeks; iterated from v3 to v7 based on live usage data.",
-      "Fixed a lead distribution imbalance where the top 5 students held <span class='stat-highlight'>48%</span> of all leads — shipped a re-ranking fix to distribute opportunities more equitably."
-    ]
-  },
-  {
-    company: "Go Yapp",
-    role: "Marketing & Fundraising Intern",
-    date: "May 2026 - Jun 2026 | Remote",
-    bullets: [
-      "Led marketing strategy for an AI video content platform.",
-      "Supported beta validation with <span class='stat-highlight'>1,001</span> users and a focus group of 15.",
-      "Executed personalised outbound outreach to 30+ TikTok creators, achieving a 17% response rate."
-    ]
-  },
-  {
-    company: "Fishlist",
-    role: "Marketing & Creative Intern",
-    date: "Aug 2025 - Feb 2026 | Singapore",
-    bullets: [
-      "Analysed user acquisition funnels using Microsoft Clarity heatmaps to identify where prospects dropped off; recommendations were adopted into the platform's growth strategy.",
-      "Maintained weekly performance dashboards across TikTok, Instagram and LinkedIn; translated behavioural analytics into concrete campaign decisions."
-    ]
-  },
-  {
-    company: "Tech Safari",
-    role: "Operations Intern",
-    date: "May 2025 - Dec 2025 | Remote",
-    bullets: [
-      "Deployed an AI chatbot scaling from 2 to <span class='stat-highlight'>50</span> resolved customer queries per day.",
-      "Rebuilt the company CRM on Notion from scratch, giving leadership operational visibility they did not have before.",
-      "Built Zapier automations to cut manual overhead and wrote SOPs for onboarding and finance workflows."
-    ]
-  },
-  {
-    company: "Differ",
-    role: "Consultant",
-    date: "May 2025 - Jun 2025 | Oslo / Remote",
-    bullets: [
-      "Conducted SWOT and competitor analysis to propose a market expansion and pricing strategy for a Nordic SaaS company."
-    ]
-  },
-  {
-    company: "LifeSmart Learning",
-    role: "Digital Operations",
-    date: "Jan 2024 - Apr 2024 | Nairobi",
-    bullets: [
-      "Built website, managed community, and ran email/flyer campaigns.",
-      "Achieved <span class='stat-highlight'>+40%</span> engagement and <span class='stat-highlight'>90%</span> user satisfaction."
-    ]
+  /* mobile menu */
+  var toggle = document.getElementById('menu-toggle');
+  var nav = document.getElementById('nav-links');
+  if (toggle && nav) {
+    toggle.addEventListener('click', function () {
+      var open = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    });
+    nav.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () { nav.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); });
+    });
   }
-];
 
-// Define projects database for side drawer overlay
-const PROJECTS_DATABASE = [
-  {
-    title: "Anti-Gravity App",
-    status: "Beta",
-    statusClass: "beta",
-    desc: "A spatial note-taking application designed for infinite canvas brainstorming. Rebuilt core canvas calculations to achieve sub-millisecond redraw updates, giving beta testers operational fluidity they didn't have before.",
-    highlights: [
-      "Sub-millisecond redraw updates",
-      "Infinite canvas coordinate matrix",
-      "Operational fluidity for beta testers"
-    ]
-  },
-  {
-    title: "LifeSMART Wellness",
-    status: "Development",
-    statusClass: "development",
-    desc: "A personal wellness tracker mapping sleep, steps, and mood metrics in a unified dashboard. Built zapier integrations to aggregate fitness API feeds into Google Sheets automatically.",
-    highlights: [
-      "Automated Zapier fitness integrations",
-      "Unified metrics dashboard mapping sleep/steps",
-      "Direct Google Sheets API sync"
-    ]
-  },
-  {
-    title: "The Last Code",
-    status: "Completed",
-    statusClass: "completed",
-    desc: "Fully funded Kickstarter board game themed around AI and survival. Prepared production-ready vector assets for card grids and visual packaging. Supported community validation with 420+ global backers.",
-    highlights: [
-      "420+ global backers on Kickstarter",
-      "100% funded campaign goal",
-      "Production-ready vector cards and box packaging"
-    ]
-  },
-  {
-    title: "Mozaic Bags",
-    status: "Completed",
-    statusClass: "completed",
-    desc: "Direct-to-consumer bag brand concept and operations launch in Gurugram, India. Structured inventory databases, ran manufacturer negotiations, integrated Shopify backends, and set up customer retention systems.",
-    highlights: [
-      "50 Daily Inquiries pipeline",
-      "40% customer engagement",
-      "30% shop conversions"
-    ]
+  /* scroll progress */
+  var progress = document.getElementById('scroll-progress');
+  function onScroll() {
+    var h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+    if (progress && max > 0) progress.style.width = (h.scrollTop / max * 100) + '%';
   }
-];
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 
-window.initializeScripts = function() {
-  // ========================================
-  // 1. Word-by-Word Sequential Reveal
-  // ========================================
-  document.querySelectorAll('.reveal-word-by-word').forEach(el => {
-    if (el.dataset.processed) return;
-    el.dataset.processed = "true";
-    const text = el.textContent.trim();
-    const words = text.split(/\s+/);
-    el.innerHTML = words.map((word, i) => {
-      return `<span class="reveal-line"><span class="reveal-word" style="transition-delay: ${i * 0.08}s">${word}</span></span>`;
-    }).join(' ');
-
-    setTimeout(() => {
-      el.querySelectorAll('.reveal-word').forEach(w => w.classList.add('visible'));
-    }, 100);
+  /* count-up, verified numbers only */
+  document.querySelectorAll('.count').forEach(function (el) {
+    var target = parseInt(el.getAttribute('data-count'), 10);
+    function run() {
+      if (prefersReduced) { el.textContent = target.toLocaleString(); return; }
+      var start = performance.now(), dur = 1300;
+      (function tick(now) {
+        var p = Math.min((now - start) / dur, 1), e = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(e * target).toLocaleString();
+        if (p < 1) requestAnimationFrame(tick);
+      })(start);
+    }
+    if ('IntersectionObserver' in window) {
+      var co = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) { run(); co.unobserve(e.target); } });
+      }, { threshold: 0.4 });
+      co.observe(el);
+    } else run();
   });
 
-  // Reveal normal elements on scroll
-  const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        revealObserver.unobserve(entry.target);
+  /* ===== SIGNATURE 1: Stratum month-end sorter =====
+     Sample items only, labelled as such. Tap a receipt to sort it
+     into its pile, or hit "Sort the month" to sort them all. */
+  var demo = document.getElementById('stratum-demo');
+  if (demo) {
+    var receipts = Array.prototype.slice.call(demo.querySelectorAll('.receipt'));
+    var counts = { receipts: 0, bank: 0, trust: 0 };
+    var totals = { receipts: 2, bank: 2, trust: 2 };
+    var result = document.getElementById('demo-result');
+    var sortBtn = document.getElementById('demo-sort');
+    var resetBtn = document.getElementById('demo-reset');
+    function renderCounts() {
+      Object.keys(counts).forEach(function (k) {
+        var el = document.getElementById('count-' + k);
+        if (el) el.textContent = counts[k] + ' / ' + totals[k];
+        var bin = demo.querySelector('.bin[data-bin="' + k + '"]');
+        if (bin) bin.classList.toggle('filled', counts[k] === totals[k]);
+      });
+      var done = receipts.filter(function (r) { return r.classList.contains('sorted'); }).length;
+      if (done === receipts.length) {
+        demo.classList.add('sorted');
+        if (result) result.textContent = 'Sorted. 6 documents, 3 piles, 0 chasing emails left. That is what Stratum does at scale.';
+      } else if (result) {
+        result.textContent = done + ' of 6 documents sorted. Keep going.';
       }
-    });
-  }, { threshold: 0.1 });
-
-  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
-
-  // ========================================
-  // 2. Animated Number Count-Up
-  // ========================================
-  const countNumbers = document.querySelectorAll('.highlight-num, .stat-num');
-  if (countNumbers.length > 0) {
-    const countObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          const el = entry.target;
-          const originalText = el.textContent.trim();
-          
-          // Extract numeric value and suffix (%, +, x, K, etc.)
-          const numMatch = originalText.match(/[\d,]+/);
-          if (!numMatch) return;
-
-          const numStr = numMatch[0].replace(/,/g, '');
-          const target = parseInt(numStr, 10);
-          const prefix = originalText.substring(0, originalText.indexOf(numMatch[0]));
-          const suffix = originalText.substring(originalText.indexOf(numMatch[0]) + numMatch[0].length);
-
-          let current = 0;
-          const duration = 1500;
-          const start = performance.now();
-
-          const animate = (now) => {
-            const elapsed = now - start;
-            const progress = Math.min(elapsed / duration, 1);
-            // Ease out cubic
-            const eased = 1 - Math.pow(1 - progress, 3);
-            current = Math.round(eased * target);
-            
-            // Format with commas if target is large
-            const formatted = target > 999 ? current.toLocaleString() : current;
-            el.textContent = `${prefix}${formatted}${suffix}`;
-
-            if (progress < 1) {
-              requestAnimationFrame(animate);
-            }
-          };
-
-          el.textContent = `${prefix}0${suffix}`;
-          requestAnimationFrame(animate);
-          countObserver.unobserve(el);
-        }
-      });
-    }, { threshold: 0.2 });
-
-    countNumbers.forEach(el => countObserver.observe(el));
-  }
-
-  // ========================================
-  // 3. Work Timeline Page Interaction (/work)
-  // ========================================
-  const timelineItems = document.querySelectorAll('.timeline-item');
-  const detailsPanel = document.getElementById('work-details-panel');
-  
-  if (timelineItems.length > 0 && detailsPanel) {
-    const detailsCompany = document.getElementById('details-company');
-    const detailsRole = document.getElementById('details-role');
-    const detailsDate = document.getElementById('details-date');
-    const detailsBullets = document.getElementById('details-bullets');
-
-    function updateDetails(index) {
-      const data = WORK_DATABASE[index];
-      if (!data) return;
-
-      // Animate out details
-      const inner = document.getElementById('details-inner');
-      inner.classList.remove('visible');
-
-      setTimeout(() => {
-        // Set new values
-        detailsCompany.textContent = data.company;
-        detailsRole.textContent = data.role;
-        detailsDate.textContent = data.date;
-        detailsBullets.innerHTML = data.bullets.map(b => `<li>${b}</li>`).join('');
-
-        // Animate back in
-        inner.classList.add('visible');
-      }, 250);
     }
-
-    timelineItems.forEach(item => {
-      // Handle click or hover
-      const handler = () => {
-        timelineItems.forEach(t => t.classList.remove('active'));
-        item.classList.add('active');
-        const index = parseInt(item.getAttribute('data-index'), 10);
-        updateDetails(index);
-      };
-
-      item.addEventListener('click', handler);
-      item.addEventListener('mouseenter', handler);
-    });
-  }
-
-  // ========================================
-  // 4. Projects Expander Drawer (/projects)
-  // ========================================
-  const projectCards = document.querySelectorAll('.clickable-project');
-  const backdrop = document.getElementById('project-backdrop');
-  const overlay = document.getElementById('project-overlay');
-  const overlayClose = document.getElementById('project-close');
-  const overlayContent = document.getElementById('project-overlay-content');
-
-  if (projectCards.length > 0 && overlay && backdrop) {
-    projectCards.forEach(card => {
-      card.addEventListener('click', () => {
-        const index = parseInt(card.getAttribute('data-index'), 10);
-        const data = PROJECTS_DATABASE[index];
-        if (!data) return;
-
-        overlayContent.innerHTML = `
-          <h2 style="font-family: var(--font-serif); font-size: 2.5rem; margin-top: 2rem; line-height: 1.1;">${data.title}</h2>
-          <span class="status-badge ${data.statusClass}" style="margin-bottom: var(--space-4); display: inline-block;">${data.status}</span>
-          <p style="font-size: 1.05rem; line-height: 1.7; color: var(--color-text-secondary);">${data.desc}</p>
-          
-          <div class="project-overlay-highlights">
-            <h4>Strategic Outcomes</h4>
-            <ul style="list-style-type: none; padding-left: 0; margin-top: 1rem;">
-              ${data.highlights.map(h => `<li style="position: relative; padding-left: 1.5rem; margin-bottom: 0.75rem; font-size: 0.95rem; color: var(--color-text-secondary);"><span style="position: absolute; left: 0; color: var(--color-teal);">■</span>${h}</li>`).join('')}
-            </ul>
-          </div>
-        `;
-
-        backdrop.classList.add('open');
-        overlay.classList.add('open');
-      });
-    });
-
-    const closeOverlay = () => {
-      backdrop.classList.remove('open');
-      overlay.classList.remove('open');
-    };
-
-    overlayClose.addEventListener('click', closeOverlay);
-    backdrop.addEventListener('click', closeOverlay);
-  }
-
-  // ========================================
-  // 5. Designs Gallery Filters & Lightbox (/designs)
-  // ========================================
-  const filterBtns = document.querySelectorAll('.filter-btn');
-  const designItems = document.querySelectorAll('.designs-item');
-  const lightbox = document.getElementById('lightbox');
-  const lightboxClose = document.getElementById('lightbox-close');
-  const lightboxContent = document.getElementById('lightbox-content');
-  const lightboxCaption = document.getElementById('lightbox-caption');
-
-  if (filterBtns.length > 0 && designItems.length > 0) {
-    // Filter Items
-    filterBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        filterBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-
-        const filter = btn.getAttribute('data-filter');
-        designItems.forEach(item => {
-          const category = item.getAttribute('data-category');
-          if (filter === 'all' || category === filter) {
-            item.style.display = 'block';
-          } else {
-            item.style.display = 'none';
-          }
-        });
-      });
-    });
-
-    // Lightbox Expand
-    designItems.forEach(item => {
-      item.addEventListener('click', () => {
-        const media = item.querySelector('img, video');
-        if (!media) return;
-
-        const isVideo = media.tagName.toLowerCase() === 'video';
-        const titleText = item.querySelector('.designs-item-title').textContent;
-
-        if (isVideo) {
-          lightboxContent.innerHTML = `<video src="${media.getAttribute('src')}" controls autoplay loop></video>`;
-        } else {
-          lightboxContent.innerHTML = `<img src="${media.getAttribute('src')}" alt="${titleText}">`;
-        }
-
-        lightboxCaption.textContent = titleText;
-        lightbox.classList.add('open');
-      });
-    });
-
-    const closeLightbox = () => {
-      lightbox.classList.remove('open');
-      lightboxContent.innerHTML = '';
-    };
-
-    if (lightboxClose && lightbox) {
-      lightboxClose.addEventListener('click', closeLightbox);
-      lightbox.addEventListener('click', (e) => {
-        if (e.target === lightbox || e.target === lightboxClose) {
-          closeLightbox();
-        }
-      });
+    function sortOne(r, delay) {
+      setTimeout(function () {
+        if (r.classList.contains('sorted')) return;
+        r.classList.add('sorted');
+        counts[r.getAttribute('data-bin')]++;
+        renderCounts();
+      }, delay || 0);
     }
+    receipts.forEach(function (r) { r.addEventListener('click', function () { sortOne(r, 0); }); });
+    if (sortBtn) sortBtn.addEventListener('click', function () {
+      receipts.forEach(function (r, i) { sortOne(r, prefersReduced ? 0 : i * 260); });
+    });
+    if (resetBtn) resetBtn.addEventListener('click', function () {
+      receipts.forEach(function (r) { r.classList.remove('sorted'); });
+      counts = { receipts: 0, bank: 0, trust: 0 };
+      demo.classList.remove('sorted');
+      if (result) result.textContent = '6 documents. 3 piles. 0 chasing emails left.';
+      renderCounts();
+    });
+    renderCounts();
   }
-};
 
-// Auto-run on page load
-document.addEventListener('DOMContentLoaded', window.initializeScripts);
+  /* ===== SIGNATURE 2: Opportunity Hub pipeline =====
+     Four steps, run in sequence. Illustrative, not live data. */
+  var runBtn = document.getElementById('pipeline-run');
+  var fill = document.getElementById('pipeline-fill');
+  var out = document.getElementById('pipeline-out');
+  var steps = document.querySelectorAll('.pipe-step');
+  if (runBtn && fill && out) {
+    var running = false;
+    var messages = [
+      '1 · Source — finding internship leads…',
+      '2 · Verify — checking each lead is real before anyone sees it…',
+      '3 · Match — pairing leads to the students they fit, not the first few…',
+      '4 · Deliver — into each student\u2019s own tracker. Done: 10 applications in the first 3 weeks.'
+    ];
+    runBtn.addEventListener('click', function () {
+      if (running) return;
+      running = true;
+      steps.forEach(function (s) { s.classList.remove('active'); });
+      fill.style.width = '0%';
+      var i = 0;
+      function next() {
+        if (i >= steps.length) { running = false; return; }
+        steps[i].classList.add('active');
+        out.textContent = messages[i];
+        fill.style.width = ((i + 1) / steps.length * 100) + '%';
+        i++;
+        setTimeout(next, prefersReduced ? 60 : 750);
+      }
+      next();
+    });
+  }
+
+  /* ===== case-study drawer (same verified copy as v1) ===== */
+  var CASES = {
+    'opp-hub': { title: 'Opportunity Hub', meta: 'Builder · Tetr Careers Council · Oct 2026 — present',
+      problem: 'Tetr students kept hearing about internships too late, or never at all. Leads were scattered across channels, unverified, and the same few students kept getting them. As VP Career Labs, I was hearing the same complaint every week.',
+      did: ['Built a four-agent AI system that sources internship leads, verifies them, and delivers matched leads to each student\u2019s own tracker.', 'The system runs Monday to Saturday, so leads arrive while students are actually looking.', 'Iterated from v3 to v7 on live usage, fixing how leads were ranked and distributed when early leads clustered around a few students.', 'Kept the whole thing inside tools students already used, instead of asking them to learn another platform.'],
+      result: '10 student applications in the system\u2019s first three weeks.',
+      learned: 'The hard part was not finding leads. It was deciding fairly who saw them first, and being honest about what the system could and couldn\u2019t verify.',
+      links: [] },
+    'stratum': { title: 'Stratum AI', meta: 'Co-founder · Capstone · AI finance team for small businesses',
+      problem: 'Month end for a small landlord or their accountant is a mess of chasing receipts and reconciling trust accounts by hand. Receipts live in email, statements live somewhere else, and the trust account has to reconcile exactly. Chasing documents eats the whole month.',
+      did: ['Co-founded Stratum AI, an AI finance team for small property businesses and the accountants who serve them.', 'Focused the product on the money side first: trust accounting and monthly reconciliation, not generic bookkeeping.', 'Ran discovery with 95+ small businesses, asking how they actually handle receipts, reconciliation and month end today.', 'Built the outreach and the demo around that problem, not around the technology.'],
+      result: '95+ small businesses contacted. A 2-minute-24-second demo shows the product doing the work, instead of claiming it can.',
+      learned: 'Nobody buys \u201cAI\u201d. They buy a month end that doesn\u2019t eat their week. The demo only matters because it proves that, in two minutes, instead of a slide deck.',
+      links: [{ label: 'stratumai.co', href: 'https://www.stratumai.co' }, { label: 'Watch the 2m 24s demo', href: 'https://www.youtube.com/watch?v=WVMXBWdyw9A' }] },
+    'mozaic': { title: 'Mozaic Bags', meta: 'Co-founder · Direct-to-consumer bag brand · Gurugram, India',
+      problem: 'A bag brand with no proof anyone wanted it, and a supply chain split across India and Kenya. Starting with a logo would have been the easy, wrong move.',
+      did: ['Ran 50+ customer interviews before launch, to find out what people actually carried, paid for, and complained about.', 'Coordinated supplier and production partnerships across India and Kenya, managing timelines and deliverables in two markets at once.', 'Built a Chatbase customer-service chatbot that scaled from 2 to 50 resolved enquiries a day.', 'Structured the inventory databases, integrated the Shopify backend, and ran manufacturer negotiations.'],
+      result: '50+ interviews, a working brand and store, and a chatbot handling 50 customer enquiries a day.',
+      learned: 'The interviews changed the product more than any branding session did. I do not quote engagement or conversion percentages for Mozaic, because I can\u2019t defend them.',
+      links: [] },
+    'tech-safari': { title: 'Tech Safari', meta: 'Operations Intern · May — Dec 2025 · Remote',
+      problem: 'Client work lived in people\u2019s heads. Onboarding, finance and follow-ups had no single source of truth, so the same questions got asked twice and things got dropped.',
+      did: ['Rebuilt the company CRM on Notion from scratch, giving leadership operational visibility they did not have before.', 'Wrote SOPs for onboarding and finance workflows, so the process survived whoever was on holiday.', 'Built Zapier automations across internal workflows to cut manual overhead and reduce error risk.', 'Reported to the Chief of Staff and shadowed the founder, supporting strategic and operational decisions across a remote-first team.'],
+      result: 'One CRM, written SOPs, and automations running where manual work used to be.',
+      learned: 'Operations work is invisible when it works, which is exactly the point. The test is whether the team still needs you in the room.',
+      links: [] },
+    'go-yapp': { title: 'Go Yapp', meta: 'Marketing & Fundraising Intern · May — Jun 2026 · Kenya, in person',
+      problem: 'Go Yapp is a mental-health therapy solution with a real product, but almost nobody had heard of it, and there was no proof that real users wanted it.',
+      did: ['Made AI-generated content for Go Yapp, aimed at the people who actually needed a therapy app, not at other marketers.', 'Pitched 30+ TikTok creators personally, and got a 17% response rate.', 'Supported beta validation with 1,001 users and a 15-person focus group.', 'Prepared investor-facing fundraising documentation, turning early traction into a structured story.'],
+      result: '30+ creator pitches, 17% response, 1,001 beta users.',
+      learned: 'Creator outreach is a numbers game only if the pitch is personal. The generic version got ignored; the specific one got replies.',
+      links: [] },
+    'lifesmart': { title: 'Growth-os / LifeSMART', meta: 'Builder · Live product',
+      problem: 'Goals, habits and journals lived in five different apps, so none of them stuck. I wanted one place that treated a person\u2019s ambitions as one system.',
+      did: ['Built and shipped LifeSMART OS, a goal, habit and journal app, live at lifesmartos.vercel.app.', 'Also built Between Us, a couples app for long-distance relationships, live at longdistanceishard.vercel.app.', 'Both are real, shipped products, not mockups.'],
+      result: 'Two live apps. Framed honestly: these prove I can ship, they are not product-management case studies on their own.',
+      learned: 'Shipping something small beats planning something big. The second app was faster because the first one taught me what to skip.',
+      links: [{ label: 'lifesmartos.vercel.app', href: 'https://lifesmartos.vercel.app' }, { label: 'longdistanceishard.vercel.app', href: 'https://longdistanceishard.vercel.app' }] }
+  };
+  var drawer = document.getElementById('drawer');
+  var backdrop = document.getElementById('drawer-backdrop');
+  var drawerContent = document.getElementById('drawer-content');
+  var lastFocus = null;
+  function openCase(id) {
+    var c = CASES[id];
+    if (!c || !drawer) return;
+    lastFocus = document.activeElement;
+    var linksHtml = c.links.length ? '<div class="drawer-links">' + c.links.map(function (l) {
+      return '<a class="btn btn-ghost" href="' + l.href + '" target="_blank" rel="noopener">' + l.label + ' &nearr;</a>';
+    }).join('') + '</div>' : '';
+    drawerContent.innerHTML =
+      '<h2 id="drawer-title">' + c.title + '</h2>' +
+      '<p class="drawer-meta">' + c.meta + '</p>' +
+      '<h4>The problem</h4><p>' + c.problem + '</p>' +
+      '<h4>What I did</h4><ul>' + c.did.map(function (d) { return '<li>' + d + '</li>'; }).join('') + '</ul>' +
+      '<h4>What happened</h4><p><strong>' + c.result + '</strong></p>' +
+      '<h4>What I learned</h4><p>' + c.learned + '</p>' + linksHtml +
+      '<p class="honest-note">Every number here is one I can defend in an interview. Where I don\u2019t have a verified number, I say so instead of inventing one.</p>';
+    drawer.hidden = false;
+    requestAnimationFrame(function () { drawer.classList.add('open'); backdrop.classList.add('open'); });
+    document.body.style.overflow = 'hidden';
+    var closeBtn = document.getElementById('drawer-close');
+    if (closeBtn) closeBtn.focus();
+  }
+  function closeCase() {
+    if (!drawer) return;
+    drawer.classList.remove('open'); backdrop.classList.remove('open');
+    document.body.style.overflow = '';
+    setTimeout(function () { drawer.hidden = true; }, 450);
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  document.querySelectorAll('[data-open-case]').forEach(function (btn) {
+    btn.addEventListener('click', function () { openCase(btn.getAttribute('data-open-case')); });
+  });
+  var drawerClose = document.getElementById('drawer-close');
+  if (drawerClose) drawerClose.addEventListener('click', closeCase);
+  if (backdrop) backdrop.addEventListener('click', closeCase);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeCase(); closeLightbox(); } });
+
+  /* roles */
+  var ROLES = [
+    { company: 'Opportunity Hub', meta: 'Builder · Tetr Careers Council · Oct 2026 — present · Remote', bullets: [
+      'Built a <strong>four-agent AI system</strong> that sources, verifies and delivers matched internship leads to individual student trackers, running Monday to Saturday.',
+      'Generated <strong>10 student applications in the first three weeks</strong>; iterated from v3 to v7 based on live usage.',
+      'Fixed a lead distribution imbalance so opportunities were shared more equitably, not hoarded by the first few students.' ]},
+    { company: 'Go Yapp', meta: 'Marketing & Fundraising Intern · May — Jun 2026 · Kenya, in person', bullets: [
+      'Led marketing strategy for <strong>Go Yapp, a mental-health therapy solution</strong>, making AI-generated content <strong>for</strong> Go Yapp.',
+      'Pitched <strong>30+ TikTok creators</strong>, achieving a <strong>17% response rate</strong>.',
+      'Supported beta validation with <strong>1,001 users</strong> and a 15-person focus group.',
+      'Prepared investor-facing fundraising documentation from early product traction.' ]},
+    { company: 'FishList', meta: 'Marketing & Creative Intern · Aug 2025 — Feb 2026 · Singapore', bullets: [
+      'Analysed user acquisition funnels using <strong>Microsoft Clarity heatmaps</strong> to find where prospects dropped off; recommendations were adopted into the growth strategy.',
+      'Maintained <strong>weekly performance dashboards</strong> across TikTok, Instagram and LinkedIn, turning behavioural analytics into concrete campaign decisions.',
+      'Tracked campaign performance weekly using platform analytics, heatmaps and session recordings.' ]},
+    { company: 'Tech Safari', meta: 'Operations Intern · May — Dec 2025 · Remote', bullets: [
+      'Rebuilt the company <strong>CRM on Notion from scratch</strong>, giving leadership operational visibility they did not have before.',
+      'Built <strong>Zapier automations</strong> across internal workflows and wrote <strong>SOPs</strong> for onboarding and finance.',
+      'Reported to the Chief of Staff and shadowed the founder on strategic and operational decisions.' ]},
+    { company: 'Differ', meta: 'Consultant · May — Jun 2025 · Oslo', bullets: [
+      'Researched <strong>5 potential expansion markets</strong> and delivered a <strong>4,000-word competitive analysis</strong> covering consumer behaviour, market entry barriers and strategic recommendations.',
+      'Conducted SWOT and competitor analysis to propose a market expansion and pricing strategy.' ]},
+    { company: 'LifeSmart Learning', meta: 'Digital Operations · Jan — Apr 2024 · Nairobi', bullets: [
+      'Built the website, managed the community, and ran email and flyer campaigns.',
+      'Ran day-to-day digital operations for a learning community in Nairobi.' ]}
+  ];
+  var panel = document.getElementById('role-panel');
+  var tabs = document.querySelectorAll('.role-tab');
+  function showRole(i) {
+    var r = ROLES[i];
+    if (!r || !panel) return;
+    tabs.forEach(function (t, j) { t.classList.toggle('active', j === i); t.setAttribute('aria-selected', j === i ? 'true' : 'false'); });
+    panel.innerHTML = '<h3>' + r.company + '</h3><p class="role-meta">' + r.meta + '</p><ul>' + r.bullets.map(function (b) { return '<li>' + b + '</li>'; }).join('') + '</ul>';
+  }
+  tabs.forEach(function (tab) { tab.addEventListener('click', function () { showRole(parseInt(tab.getAttribute('data-role'), 10)); }); });
+  showRole(0);
+
+  /* design filters + lightbox */
+  document.querySelectorAll('.filter-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('.filter-btn').forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      var f = btn.getAttribute('data-filter');
+      document.querySelectorAll('.design-item').forEach(function (item) {
+        item.classList.toggle('hidden', f !== 'all' && item.getAttribute('data-category') !== f);
+      });
+    });
+  });
+  var lightbox = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lightbox-img');
+  var lbCap = document.getElementById('lightbox-caption');
+  function openLightbox(item) {
+    var img = item.querySelector('img'), cap = item.querySelector('figcaption');
+    if (!img || !lightbox) return;
+    lbImg.src = img.src; lbImg.alt = img.alt;
+    lbCap.textContent = cap ? cap.textContent : img.alt;
+    lightbox.hidden = false; document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox() {
+    if (!lightbox || lightbox.hidden) return;
+    lightbox.hidden = true; lbImg.src = ''; document.body.style.overflow = '';
+  }
+  document.querySelectorAll('.design-item').forEach(function (item) {
+    item.addEventListener('click', function () { openLightbox(item); });
+    item.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLightbox(item); } });
+  });
+  var lbClose = document.getElementById('lightbox-close');
+  if (lbClose) lbClose.addEventListener('click', closeLightbox);
+  if (lightbox) lightbox.addEventListener('click', function (e) { if (e.target === lightbox) closeLightbox(); });
+})();
