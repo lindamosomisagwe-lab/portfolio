@@ -346,6 +346,11 @@
       'Built a Chatbase customer-service chatbot that went from <strong>1-2 to 50 resolved enquiries a day</strong>.',
       'Structured inventory databases, integrated the Shopify backend, and ran manufacturer negotiations.'
     ]},
+    { company: 'KUBB', meta: 'Co-founder - Sep 2024 to Jan 2025 - Dubai, UAE', bullets: [
+      'Co-founded KUBB during the Tetr Dubai term.',
+      'Selected three target markets (Kenya, UAE, India) by researching e-commerce penetration before spending on entry.',
+      'Winners, Tetr Dropshipping Shark Tank, Dubai - KUBB-LABYRINTH, $2,500.'
+    ]},
     { company: 'Differ / X-Culture', meta: 'Global Virtual Consultant - Jun 2022 - Remote', bullets: [
       'Researched <strong>5 potential expansion markets</strong> and delivered a <strong>4,000-word competitive analysis</strong> covering consumer behaviour, market entry barriers and strategic recommendations.',
       'Worked as part of the <strong>X-Culture Global Collaboration Project</strong>, June 2022, in a global virtual team.',
