@@ -213,6 +213,11 @@ a{color:inherit}
 .drawer-content .honest-note{margin-top:26px;border-top:1px dashed var(--line);padding-top:16px;font-size:.88rem;color:var(--ink-3)}
 
 /* ---------- lightbox ---------- */
+/* The [hidden] rule must beat display:flex below: without it the author
+   display:flex overrides the browser's [hidden]{display:none}, so the
+   lightbox is visible (empty, dark overlay) on every page load and the
+   close button / Escape can never hide it. */
+.lightbox[hidden],.drawer[hidden]{display:none}
 .lightbox{position:fixed;inset:0;background:rgba(20,18,16,.92);z-index:170;display:flex;align-items:center;justify-content:center;padding:24px}
 .lightbox figure{max-width:640px;width:100%}
 .lightbox img{width:100%;max-height:76vh;object-fit:contain;border-radius:12px}

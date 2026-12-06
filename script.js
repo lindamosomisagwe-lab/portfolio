@@ -278,6 +278,10 @@
   var lightbox = document.getElementById('lightbox');
   var lbImg = document.getElementById('lightbox-img');
   var lbCap = document.getElementById('lightbox-caption');
+  /* Belt and braces: the lightbox and drawer must start closed, even if
+     a stylesheet ever overrides the [hidden] attribute again. */
+  if (lightbox) lightbox.hidden = true;
+  if (drawer) drawer.hidden = true;
   function openLightbox(item) {
     var img = item.querySelector('img');
     var cap = item.querySelector('figcaption');
@@ -289,9 +293,9 @@
     document.body.style.overflow = 'hidden';
   }
   function closeLightbox() {
-    if (!lightbox || lightbox.hidden) return;
+    if (!lightbox) return;
     lightbox.hidden = true;
-    lbImg.src = '';
+    if (lbImg) lbImg.src = '';
     document.body.style.overflow = '';
   }
   document.querySelectorAll('.design-item').forEach(function (item) {
@@ -301,6 +305,10 @@
     });
   });
   var lbClose = document.getElementById('lightbox-close');
-  if (lbClose) lbClose.addEventListener('click', closeLightbox);
-  if (lightbox) lightbox.addEventListener('click', function (e) { if (e.target === lightbox) closeLightbox(); });
+  if (lbClose) lbClose.addEventListener('click', function (e) { e.stopPropagation(); closeLightbox(); });
+  /* Backdrop click: close when the click lands on the overlay itself or
+     on the figure around the image, not only on the outer container. */
+  if (lightbox) lightbox.addEventListener('click', function (e) {
+    if (e.target === lightbox || e.target.tagName === 'FIGURE') closeLightbox();
+  });
 })();
