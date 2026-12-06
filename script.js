@@ -416,17 +416,7 @@
   });
   showRole(0);
 
-  /* ---------- design filters + lightbox ---------- */
-  document.querySelectorAll('.filter-btn').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      document.querySelectorAll('.filter-btn').forEach(function (b) { b.classList.remove('active'); });
-      btn.classList.add('active');
-      var f = btn.getAttribute('data-filter');
-      document.querySelectorAll('.design-item').forEach(function (item) {
-        item.classList.toggle('hidden', f !== 'all' && item.getAttribute('data-category') !== f);
-      });
-    });
-  });
+  /* ---------- lightbox (used by the design scroller) ---------- */
   var lightbox = document.getElementById('lightbox');
   var lbImg = document.getElementById('lightbox-img');
   var lbCap = document.getElementById('lightbox-caption');
@@ -450,12 +440,6 @@
     if (lbImg) lbImg.src = '';
     document.body.style.overflow = '';
   }
-  document.querySelectorAll('.design-item').forEach(function (item) {
-    item.addEventListener('click', function () { openLightbox(item); });
-    item.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLightbox(item); }
-    });
-  });
   var lbClose = document.getElementById('lightbox-close');
   if (lbClose) lbClose.addEventListener('click', function (e) { e.stopPropagation(); closeLightbox(); });
   /* Backdrop click: close when the click lands on the overlay itself or
@@ -595,5 +579,90 @@
   });
   document.addEventListener('pointerdown', function (e) {
     if (!e.target.closest || !e.target.closest('.gf')) closeAll(null);
+  });
+})();
+
+/* ---------- folder-cabinet rebuild: magnetic buttons, 3D tilt on
+   case cards, thinking-timeline progress. Vanilla, reduced-motion
+   and touch safe. ---------- */
+(function () {
+  'use strict';
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = window.matchMedia('(pointer: fine)').matches;
+  if (reduced || !fine) return;
+
+  /* magnetic buttons: drift toward the cursor, spring back on leave */
+  document.querySelectorAll('.btn.magnetic').forEach(function (btn) {
+    btn.addEventListener('pointermove', function (e) {
+      var r = btn.getBoundingClientRect();
+      var dx = (e.clientX - (r.left + r.width / 2)) * 0.18;
+      var dy = (e.clientY - (r.top + r.height / 2)) * 0.28;
+      btn.style.transform = 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px)';
+    });
+    btn.addEventListener('pointerleave', function () { btn.style.transform = ''; });
+  });
+
+  /* 3D tilt on case-study bento cards */
+  document.querySelectorAll('.case-card').forEach(function (card) {
+    card.addEventListener('pointermove', function (e) {
+      var r = card.getBoundingClientRect();
+      var px = (e.clientX - r.left) / r.width - 0.5;
+      var py = (e.clientY - r.top) / r.height - 0.5;
+      card.style.transform = 'translate(-3px,-3px) perspective(900px) rotateY(' + (px * 5).toFixed(2) + 'deg) rotateX(' + (py * -5).toFixed(2) + 'deg)';
+    });
+    card.addEventListener('pointerleave', function () { card.style.transform = ''; });
+  });
+})();
+
+/* ---------- thinking timeline: dots light up in view, orange
+   progress line grows with scroll through the timeline. ---------- */
+(function () {
+  'use strict';
+  var tl = document.getElementById('thinking-timeline');
+  if (!tl) return;
+  var cards = Array.prototype.slice.call(tl.querySelectorAll('.think-card'));
+  var bar = document.getElementById('timeline-progress');
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in-view'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.3 });
+    cards.forEach(function (c) { io.observe(c); });
+  } else {
+    cards.forEach(function (c) { c.classList.add('in-view'); });
+  }
+  function onScroll() {
+    if (!bar) return;
+    var r = tl.getBoundingClientRect();
+    var total = r.height - window.innerHeight * 0.5;
+    var p = total > 0 ? Math.max(0, Math.min(1, -r.top / total + 0.25)) : 1;
+    bar.style.height = (reduced ? (p > 0 ? 100 : 0) : p * 100) + '%';
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+
+/* ---------- design scroller: clicking the active slide opens it
+   in the lightbox (keeps the lightbox working now the old design
+   grid is gone). ---------- */
+(function () {
+  'use strict';
+  var lightbox = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lightbox-img');
+  var lbCap = document.getElementById('lightbox-caption');
+  if (!lightbox || !lbImg) return;
+  document.querySelectorAll('.scroller-slide').forEach(function (slide) {
+    slide.addEventListener('click', function () {
+      if (!slide.classList.contains('is-active')) return;
+      var img = slide.querySelector('img');
+      if (!img) return;
+      lbImg.src = img.src;
+      lbImg.alt = img.alt;
+      if (lbCap) lbCap.textContent = img.alt;
+      lightbox.hidden = false;
+      document.body.style.overflow = 'hidden';
+    });
   });
 })();
