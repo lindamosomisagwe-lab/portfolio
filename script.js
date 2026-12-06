@@ -23,53 +23,6 @@
     });
   }
 
-  /* ---------- scroll progress ---------- */
-  var progress = document.getElementById('scroll-progress');
-  function onScroll() {
-    var h = document.documentElement;
-    var max = h.scrollHeight - h.clientHeight;
-    if (progress && max > 0) progress.style.width = (h.scrollTop / max * 100) + '%';
-  }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-
-  /* ---------- reveal on scroll ---------- */
-  var revealEls = document.querySelectorAll('.reveal');
-  if (prefersReduced || !('IntersectionObserver' in window)) {
-    revealEls.forEach(function (el) { el.classList.add('visible'); });
-  } else {
-    var ro = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add('visible'); ro.unobserve(e.target); }
-      });
-    }, { threshold: 0.12 });
-    revealEls.forEach(function (el) { ro.observe(el); });
-  }
-
-  /* ---------- count-up, verified numbers only ---------- */
-  var counters = document.querySelectorAll('.count');
-  function animateCount(el) {
-    var target = parseInt(el.getAttribute('data-count'), 10);
-    if (prefersReduced) { el.textContent = target.toLocaleString(); return; }
-    var start = performance.now(), dur = 1400;
-    (function tick(now) {
-      var p = Math.min((now - start) / dur, 1);
-      var eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = Math.round(eased * target).toLocaleString();
-      if (p < 1) requestAnimationFrame(tick);
-    })(start);
-  }
-  if ('IntersectionObserver' in window) {
-    var co = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { animateCount(e.target); co.unobserve(e.target); }
-      });
-    }, { threshold: 0.4 });
-    counters.forEach(function (el) { co.observe(el); });
-  } else {
-    counters.forEach(animateCount);
-  }
-
   /* ---------- in-case-study interactives ----------
      The Stratum month-end sorter and the Opportunity Hub pipeline live
      inside their case-study drawers. Sample / illustrative items only. */
@@ -416,7 +369,7 @@
   });
   showRole(0);
 
-  /* ---------- lightbox (used by the design scroller) ---------- */
+  /* ---------- lightbox (used by brand images) ---------- */
   var lightbox = document.getElementById('lightbox');
   var lbImg = document.getElementById('lightbox-img');
   var lbCap = document.getElementById('lightbox-caption');
@@ -449,215 +402,16 @@
   });
 })();
 
-/* ---------- design scroller: vanilla translation of the
-   interactive video portfolio scroller. Scroll maps to the active
-   item; the menu list and the media track move in sync. ---------- */
-(function () {
-  'use strict';
-  var scroller = document.getElementById('design-scroller');
-  if (!scroller) return;
-  var items = Array.prototype.slice.call(document.querySelectorAll('.scroller-item'));
-  var slides = Array.prototype.slice.call(document.querySelectorAll('.scroller-slide'));
-  var count = document.getElementById('scroller-count');
-  var prevBtn = document.getElementById('scroller-prev');
-  var nextBtn = document.getElementById('scroller-next');
-  var total = items.length;
-  var activeIndex = 0;
-  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  function render(index) {
-    activeIndex = index;
-    scroller.style.setProperty('--scroller-active', index);
-    items.forEach(function (item, i) {
-      item.classList.toggle('is-active', i === index);
-      item.classList.toggle('is-past', i < index);
-      item.setAttribute('aria-current', i === index ? 'true' : 'false');
-    });
-    slides.forEach(function (slide, i) {
-      slide.classList.toggle('is-active', i === index);
-    });
-    if (count) count.textContent = ('0' + (index + 1)).slice(-2);
-    if (prevBtn) prevBtn.disabled = index === 0;
-    if (nextBtn) nextBtn.disabled = index === total - 1;
-  }
-  function scrollToIndex(index) {
-    var rect = scroller.getBoundingClientRect();
-    var scrollable = scroller.clientHeight - window.innerHeight;
-    var absoluteTop = window.scrollY + rect.top;
-    var target = absoluteTop + (index / (total - 1)) * scrollable;
-    window.scrollTo({ top: target, behavior: reduced ? 'auto' : 'smooth' });
-  }
-  function onScroll() {
-    var rect = scroller.getBoundingClientRect();
-    var scrollable = rect.height - window.innerHeight;
-    if (scrollable <= 0) return;
-    var progress = Math.max(0, Math.min(1, -rect.top / scrollable));
-    var index = Math.round(progress * (total - 1));
-    if (index !== activeIndex) render(index);
-  }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll, { passive: true });
-  items.forEach(function (item, i) {
-    item.addEventListener('click', function () { scrollToIndex(i); });
-    item.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); scrollToIndex(i); }
-    });
-  });
-  if (prevBtn) prevBtn.addEventListener('click', function () { scrollToIndex(Math.max(0, activeIndex - 1)); });
-  if (nextBtn) nextBtn.addEventListener('click', function () { scrollToIndex(Math.min(total - 1, activeIndex + 1)); });
-  render(0);
-  onScroll();
-})();
-
-/* ---------- glass folder cards: vanilla translation of the
-   21st.dev Glass Folder Cards component. Rest closed, hover leans
-   the glass and lifts the files, click opens and the files rise
-   and fan. Files are buttons that open the case-study drawer. ---------- */
-(function () {
-  'use strict';
-  var folders = Array.prototype.slice.call(document.querySelectorAll('.gf'));
-  if (!folders.length) return;
-  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  function setOpen(folder, open) {
-    folder.toggleAttribute('data-open', open);
-    var hit = folder.querySelector('.gf-hit');
-    if (hit) hit.setAttribute('aria-expanded', open ? 'true' : 'false');
-    folder.querySelectorAll('.gf-sheet').forEach(function (sheet) {
-      sheet.setAttribute('tabindex', open ? '0' : '-1');
-    });
-  }
-  function closeAll(except) {
-    folders.forEach(function (f) { if (f !== except) setOpen(f, false); });
-  }
-
-  folders.forEach(function (folder) {
-    var hit = folder.querySelector('.gf-hit');
-    if (hit) {
-      hit.addEventListener('click', function () {
-        var willOpen = !folder.hasAttribute('data-open');
-        closeAll(folder);
-        setOpen(folder, willOpen);
-      });
-    }
-    folder.querySelectorAll('.gf-sheet').forEach(function (sheet) {
-      sheet.addEventListener('click', function () { setOpen(folder, false); });
-    });
-    /* pointer parallax, no re-renders */
-    var raf = 0, px = 0, py = 0;
-    function write() {
-      raf = 0;
-      folder.style.setProperty('--gf-px', px.toFixed(3));
-      folder.style.setProperty('--gf-py', py.toFixed(3));
-    }
-    folder.addEventListener('pointermove', function (e) {
-      if (e.pointerType === 'touch' || reduced) return;
-      var r = folder.getBoundingClientRect();
-      px = ((e.clientX - r.left) / r.width) * 2 - 1;
-      py = ((e.clientY - r.top) / r.height) * 2 - 1;
-      if (!raf) raf = requestAnimationFrame(write);
-    });
-    folder.addEventListener('pointerleave', function () {
-      px = 0; py = 0;
-      if (!raf) raf = requestAnimationFrame(write);
-    });
-    /* entrance: assemble the first time the folder is on screen */
-    if (reduced || !('IntersectionObserver' in window)) {
-      folder.classList.add('gf-entered');
-    } else {
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) { folder.classList.add('gf-entered'); io.disconnect(); }
-        });
-      }, { threshold: 0.2 });
-      io.observe(folder);
-    }
-  });
-
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') closeAll(null);
-  });
-  document.addEventListener('pointerdown', function (e) {
-    if (!e.target.closest || !e.target.closest('.gf')) closeAll(null);
-  });
-})();
-
-/* ---------- folder-cabinet rebuild: magnetic buttons, 3D tilt on
-   case cards, thinking-timeline progress. Vanilla, reduced-motion
-   and touch safe. ---------- */
-(function () {
-  'use strict';
-  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var fine = window.matchMedia('(pointer: fine)').matches;
-  if (reduced || !fine) return;
-
-  /* magnetic buttons: drift toward the cursor, spring back on leave */
-  document.querySelectorAll('.btn.magnetic').forEach(function (btn) {
-    btn.addEventListener('pointermove', function (e) {
-      var r = btn.getBoundingClientRect();
-      var dx = (e.clientX - (r.left + r.width / 2)) * 0.18;
-      var dy = (e.clientY - (r.top + r.height / 2)) * 0.28;
-      btn.style.transform = 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px)';
-    });
-    btn.addEventListener('pointerleave', function () { btn.style.transform = ''; });
-  });
-
-  /* 3D tilt on case-study bento cards */
-  document.querySelectorAll('.case-card').forEach(function (card) {
-    card.addEventListener('pointermove', function (e) {
-      var r = card.getBoundingClientRect();
-      var px = (e.clientX - r.left) / r.width - 0.5;
-      var py = (e.clientY - r.top) / r.height - 0.5;
-      card.style.transform = 'translate(-3px,-3px) perspective(900px) rotateY(' + (px * 5).toFixed(2) + 'deg) rotateX(' + (py * -5).toFixed(2) + 'deg)';
-    });
-    card.addEventListener('pointerleave', function () { card.style.transform = ''; });
-  });
-})();
-
-/* ---------- thinking timeline: dots light up in view, orange
-   progress line grows with scroll through the timeline. ---------- */
-(function () {
-  'use strict';
-  var tl = document.getElementById('thinking-timeline');
-  if (!tl) return;
-  var cards = Array.prototype.slice.call(tl.querySelectorAll('.think-card'));
-  var bar = document.getElementById('timeline-progress');
-  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add('in-view'); io.unobserve(e.target); }
-      });
-    }, { threshold: 0.3 });
-    cards.forEach(function (c) { io.observe(c); });
-  } else {
-    cards.forEach(function (c) { c.classList.add('in-view'); });
-  }
-  function onScroll() {
-    if (!bar) return;
-    var r = tl.getBoundingClientRect();
-    var total = r.height - window.innerHeight * 0.5;
-    var p = total > 0 ? Math.max(0, Math.min(1, -r.top / total + 0.25)) : 1;
-    bar.style.height = (reduced ? (p > 0 ? 100 : 0) : p * 100) + '%';
-  }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-})();
-
-/* ---------- design scroller: clicking the active slide opens it
-   in the lightbox (keeps the lightbox working now the old design
-   grid is gone). ---------- */
+/* ---------- lightbox: brand images ---------- */
 (function () {
   'use strict';
   var lightbox = document.getElementById('lightbox');
   var lbImg = document.getElementById('lightbox-img');
   var lbCap = document.getElementById('lightbox-caption');
   if (!lightbox || !lbImg) return;
-  document.querySelectorAll('.scroller-slide').forEach(function (slide) {
-    slide.addEventListener('click', function () {
-      if (!slide.classList.contains('is-active')) return;
-      var img = slide.querySelector('img');
-      if (!img) return;
+  document.querySelectorAll('[data-lightbox]').forEach(function (img) {
+    img.addEventListener('click', function () {
       lbImg.src = img.src;
       lbImg.alt = img.alt;
       if (lbCap) lbCap.textContent = img.alt;
