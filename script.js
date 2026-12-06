@@ -1,4 +1,4 @@
-/* Linda Sagwe portfolio — BOLD, Dec 2026. Vanilla JS, no libraries. */
+/* Linda Sagwe portfolio · BOLD, Dec 2026. Vanilla JS, no libraries. */
 (function () {
   'use strict';
   var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -67,7 +67,7 @@
       var done = receipts.filter(function (r) { return r.classList.contains('sorted'); }).length;
       if (done === receipts.length) {
         demo.classList.add('sorted');
-        if (result) result.textContent = 'Sorted. 6 documents, 3 piles, 0 chasing emails left. That is what Stratum does at scale.';
+        if (result) result.textContent = 'Sorted. 6 documents, 3 piles, 0 follow-up emails required. That is what Stratum does at scale.';
       } else if (result) {
         result.textContent = done + ' of 6 documents sorted. Keep going.';
       }
@@ -88,7 +88,7 @@
       receipts.forEach(function (r) { r.classList.remove('sorted'); });
       counts = { receipts: 0, bank: 0, trust: 0 };
       demo.classList.remove('sorted');
-      if (result) result.textContent = '6 documents. 3 piles. 0 chasing emails left.';
+      if (result) result.textContent = '6 documents. 3 piles. 0 follow-up emails required.';
       renderCounts();
     });
     renderCounts();
@@ -103,10 +103,10 @@
   if (runBtn && fill && out) {
     var running = false;
     var messages = [
-      '1 · Source — finding internship leads…',
-      '2 · Verify — checking each lead is real before anyone sees it…',
-      '3 · Match — pairing leads to the students they fit, not the first few…',
-      '4 · Deliver — into each student\u2019s own tracker. Done: 10 applications in the first 3 weeks.'
+      '1 · Source: finding internship leads.',
+      '2 · Verify: checking each lead is real before anyone sees it.',
+      '3 · Match: pairing leads to the students they fit, not the first few.',
+      '4 · Deliver: into each student\u2019s own tracker. Done: 10 applications in the first 3 weeks.'
     ];
     runBtn.addEventListener('click', function () {
       if (running) return;
@@ -128,17 +128,17 @@
 
   /* ===== case-study drawer (same verified copy as v1) ===== */
   var CASES = {
-    'opp-hub': { title: 'Opportunity Hub', meta: 'Builder · Tetr Careers Council · Oct 2026 — present',
+    'opp-hub': { title: 'Opportunity Hub', meta: 'Builder · Tetr Careers Council · Oct 2026 · present',
       problem: 'Tetr students kept hearing about internships too late, or never at all. Leads were scattered across channels, unverified, and the same few students kept getting them. As VP Career Labs, I was hearing the same complaint every week.',
       did: ['Built a four-agent AI system that sources internship leads, verifies them, and delivers matched leads to each student\u2019s own tracker.', 'The system runs Monday to Saturday, so leads arrive while students are actually looking.', 'Iterated from v3 to v7 on live usage, fixing how leads were ranked and distributed when early leads clustered around a few students.', 'Kept the whole thing inside tools students already used, instead of asking them to learn another platform.'],
       result: '10 student applications in the system\u2019s first three weeks.',
       learned: 'The hard part was not finding leads. It was deciding fairly who saw them first, and being honest about what the system could and couldn\u2019t verify.',
       links: [] },
     'stratum': { title: 'Stratum AI', meta: 'Co-founder · Capstone · AI finance team for small businesses',
-      problem: 'Month end for a small landlord or their accountant is a mess of chasing receipts and reconciling trust accounts by hand. Receipts live in email, statements live somewhere else, and the trust account has to reconcile exactly. Chasing documents eats the whole month.',
+      problem: 'Month end for a small landlord or their accountant means chasing receipts and reconciling trust accounts by hand. Receipts live in email, statements live somewhere else, and the trust account has to reconcile exactly. Following up on documents takes up the whole month.',
       did: ['Co-founded Stratum AI, an AI finance team for small property businesses and the accountants who serve them.', 'Focused the product on the money side first: trust accounting and monthly reconciliation, not generic bookkeeping.', 'Ran discovery with 95+ small businesses, asking how they actually handle receipts, reconciliation and month end today.', 'Built the outreach and the demo around that problem, not around the technology.'],
       result: '95+ small businesses contacted. A 2-minute-24-second demo shows the product doing the work, instead of claiming it can.',
-      learned: 'Nobody buys \u201cAI\u201d. They buy a month end that doesn\u2019t eat their week. The demo only matters because it proves that, in two minutes, instead of a slide deck.',
+      learned: 'Clients do not buy AI. They buy a month end that does not consume their week. The demonstration matters because it shows that result in two minutes, rather than describing it in a slide deck.',
       links: [{ label: 'stratumai.co', href: 'https://www.stratumai.co' }, { label: 'Watch the 2m 24s demo', href: 'https://www.youtube.com/watch?v=WVMXBWdyw9A' }] },
     'mozaic': { title: 'Mozaic Bags', meta: 'Co-founder · Direct-to-consumer bag brand · Gurugram, India',
       problem: 'A bag brand with no proof anyone wanted it, and a supply chain split across India and Kenya. Starting with a logo would have been the easy, wrong move.',
@@ -146,13 +146,13 @@
       result: '50+ interviews, a working brand and store, and a chatbot handling 50 customer enquiries a day.',
       learned: 'The interviews changed the product more than any branding session did. I do not quote engagement or conversion percentages for Mozaic, because I can\u2019t defend them.',
       links: [] },
-    'tech-safari': { title: 'Tech Safari', meta: 'Operations Intern · May — Dec 2025 · Remote',
+    'tech-safari': { title: 'Tech Safari', meta: 'Operations Intern · May · Dec 2025 · Remote',
       problem: 'Client work lived in people\u2019s heads. Onboarding, finance and follow-ups had no single source of truth, so the same questions got asked twice and things got dropped.',
       did: ['Rebuilt the company CRM on Notion from scratch, giving leadership operational visibility they did not have before.', 'Wrote SOPs for onboarding and finance workflows, so the process survived whoever was on holiday.', 'Built Zapier automations across internal workflows to cut manual overhead and reduce error risk.', 'Reported to the Chief of Staff and shadowed the founder, supporting strategic and operational decisions across a remote-first team.'],
       result: 'One CRM, written SOPs, and automations running where manual work used to be.',
       learned: 'Operations work is invisible when it works, which is exactly the point. The test is whether the team still needs you in the room.',
       links: [] },
-    'go-yapp': { title: 'Go Yapp', meta: 'Marketing & Fundraising Intern · May — Jun 2026 · Kenya, in person',
+    'go-yapp': { title: 'Go Yapp', meta: 'Marketing & Fundraising Intern · May · Jun 2026 · Kenya, in person',
       problem: 'Go Yapp is a mental-health therapy solution with a real product, but almost nobody had heard of it, and there was no proof that real users wanted it.',
       did: ['Made AI-generated content for Go Yapp, aimed at the people who actually needed a therapy app, not at other marketers.', 'Pitched 30+ TikTok creators personally, and got a 17% response rate.', 'Supported beta validation with 1,001 users and a 15-person focus group.', 'Prepared investor-facing fundraising documentation, turning early traction into a structured story.'],
       result: '30+ creator pitches, 17% response, 1,001 beta users.',
@@ -161,9 +161,21 @@
     'lifesmart': { title: 'Growth-os / LifeSMART', meta: 'Builder · Live product',
       problem: 'Goals, habits and journals lived in five different apps, so none of them stuck. I wanted one place that treated a person\u2019s ambitions as one system.',
       did: ['Built and shipped LifeSMART OS, a goal, habit and journal app, live at lifesmartos.vercel.app.', 'Also built Between Us, a couples app for long-distance relationships, live at longdistanceishard.vercel.app.', 'Both are real, shipped products, not mockups.'],
-      result: 'Two live apps. Framed honestly: these prove I can ship, they are not product-management case studies on their own.',
+      result: 'Two live products. They show that I can ship; they are not presented as product-management case studies on their own.',
       learned: 'Shipping something small beats planning something big. The second app was faster because the first one taught me what to skip.',
-      links: [{ label: 'lifesmartos.vercel.app', href: 'https://lifesmartos.vercel.app' }, { label: 'longdistanceishard.vercel.app', href: 'https://longdistanceishard.vercel.app' }] }
+      links: [{ label: 'lifesmartos.vercel.app', href: 'https://lifesmartos.vercel.app' }, { label: 'longdistanceishard.vercel.app', href: 'https://longdistanceishard.vercel.app' }] },
+    'fishlist': { title: 'FishList', meta: 'Marketing & Creative Intern · Aug 2025 · Feb 2026 · Singapore',
+      problem: 'FishList needed evidence on where prospective users dropped off, so growth decisions could be based on behaviour rather than opinion.',
+      did: ['Analysed user acquisition funnels using Microsoft Clarity heatmaps to find where prospects dropped off.', 'Maintained weekly performance dashboards across TikTok, Instagram and LinkedIn, turning behavioural analytics into campaign decisions.', 'Tracked campaign performance weekly using platform analytics, heatmaps and session recordings.'],
+      result: 'Weekly performance dashboards were adopted into the platform growth strategy.',
+      learned: 'A dashboard only helps if someone acts on it. The useful part was the recommendation attached to each number, not the number itself.',
+      links: [] },
+    'kubb': { title: 'KUBB', meta: 'Co-founder · Tetr Dropshipping Shark Tank, Dubai · Sep 2024 · Jan 2025',
+      problem: 'Entering dropshipping without market research would have meant spending on entry before knowing where demand was.',
+      did: ['Co-founded KUBB during the Tetr Dubai term.', 'Researched e-commerce penetration across Kenya, the UAE and India, and selected three target markets before spending on entry.', 'Presented the venture in the Tetr Dropshipping Shark Tank in Dubai.'],
+      result: 'Winners, Tetr Dropshipping Shark Tank, Dubai, KUBB-LABYRINTH, $2,500.',
+      learned: 'Market selection comes before spending. Researching three markets first made the entry decision a reasoned one, not a guess.',
+      links: [] }
   };
   var drawer = document.getElementById('drawer');
   var backdrop = document.getElementById('drawer-backdrop');
@@ -207,29 +219,33 @@
 
   /* roles */
   var ROLES = [
-    { company: 'Opportunity Hub', meta: 'Builder · Tetr Careers Council · Oct 2026 — present · Remote', bullets: [
+    { company: 'Opportunity Hub', meta: 'Builder · Tetr Careers Council · Oct 2026 · present · Remote', bullets: [
       'Built a <strong>four-agent AI system</strong> that sources, verifies and delivers matched internship leads to individual student trackers, running Monday to Saturday.',
       'Generated <strong>10 student applications in the first three weeks</strong>; iterated from v3 to v7 based on live usage.',
       'Fixed a lead distribution imbalance so opportunities were shared more equitably, not hoarded by the first few students.' ]},
-    { company: 'Go Yapp', meta: 'Marketing & Fundraising Intern · May — Jun 2026 · Kenya, in person', bullets: [
+    { company: 'Go Yapp', meta: 'Marketing & Fundraising Intern · May · Jun 2026 · Kenya, in person', bullets: [
       'Led marketing strategy for <strong>Go Yapp, a mental-health therapy solution</strong>, making AI-generated content <strong>for</strong> Go Yapp.',
       'Pitched <strong>30+ TikTok creators</strong>, achieving a <strong>17% response rate</strong>.',
       'Supported beta validation with <strong>1,001 users</strong> and a 15-person focus group.',
       'Prepared investor-facing fundraising documentation from early product traction.' ]},
-    { company: 'FishList', meta: 'Marketing & Creative Intern · Aug 2025 — Feb 2026 · Singapore', bullets: [
+    { company: 'FishList', meta: 'Marketing & Creative Intern · Aug 2025 · Feb 2026 · Singapore', bullets: [
       'Analysed user acquisition funnels using <strong>Microsoft Clarity heatmaps</strong> to find where prospects dropped off; recommendations were adopted into the growth strategy.',
       'Maintained <strong>weekly performance dashboards</strong> across TikTok, Instagram and LinkedIn, turning behavioural analytics into concrete campaign decisions.',
       'Tracked campaign performance weekly using platform analytics, heatmaps and session recordings.' ]},
-    { company: 'Tech Safari', meta: 'Operations Intern · May — Dec 2025 · Remote', bullets: [
+    { company: 'Tech Safari', meta: 'Operations Intern · May · Dec 2025 · Remote', bullets: [
       'Rebuilt the company <strong>CRM on Notion from scratch</strong>, giving leadership operational visibility they did not have before.',
       'Built <strong>Zapier automations</strong> across internal workflows and wrote <strong>SOPs</strong> for onboarding and finance.',
       'Reported to the Chief of Staff and shadowed the founder on strategic and operational decisions.' ]},
-    { company: 'Differ', meta: 'Consultant · May — Jun 2025 · Oslo', bullets: [
+    { company: 'Differ', meta: 'Consultant · X-Culture Global Collaboration Project · June 2022', bullets: [
       'Researched <strong>5 potential expansion markets</strong> and delivered a <strong>4,000-word competitive analysis</strong> covering consumer behaviour, market entry barriers and strategic recommendations.',
       'Conducted SWOT and competitor analysis to propose a market expansion and pricing strategy.' ]},
-    { company: 'LifeSmart Learning', meta: 'Digital Operations · Jan — Apr 2024 · Nairobi', bullets: [
+    { company: 'LifeSmart Learning', meta: 'Digital Operations · Jan · Apr 2024 · Nairobi', bullets: [
       'Built the website, managed the community, and ran email and flyer campaigns.',
-      'Ran day-to-day digital operations for a learning community in Nairobi.' ]}
+      'Ran day-to-day digital operations for a learning community in Nairobi.' ]},
+    { company: 'KUBB', meta: 'Co-founder · Sep 2024 · Jan 2025 · Dubai, UAE', bullets: [
+      'Co-founded KUBB during the Tetr Dubai term, after researching e-commerce penetration across Kenya, the UAE and India.',
+      'Selected three target markets before spending on entry, based on that research.',
+      'Winners, <strong>Tetr Dropshipping Shark Tank, Dubai, KUBB-LABYRINTH, $2,500</strong>.' ]}
   ];
   var panel = document.getElementById('role-panel');
   var tabs = document.querySelectorAll('.role-tab');
