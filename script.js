@@ -1,9 +1,12 @@
-/* Linda Sagwe portfolio — rebuilt Dec 2026. Vanilla JS, no libraries. */
+/* Linda Sagwe portfolio v3 - local preview only. Vanilla JS, no libraries.
+   Based on v1, with the bold version's interactives moved INSIDE their
+   case studies (Stratum sorter and Opportunity Hub pipeline live in the
+   drawer, not the hero), corrected figures, and the FishList short case. */
 (function () {
   'use strict';
   var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- mobile menu (the old site had none) ---------- */
+  /* ---------- mobile menu ---------- */
   var toggle = document.getElementById('menu-toggle');
   var nav = document.getElementById('nav-links');
   if (toggle && nav) {
@@ -20,7 +23,7 @@
     });
   }
 
-  /* ---------- scroll progress + header shadow ---------- */
+  /* ---------- scroll progress ---------- */
   var progress = document.getElementById('scroll-progress');
   function onScroll() {
     var h = document.documentElement;
@@ -67,11 +70,136 @@
     counters.forEach(animateCount);
   }
 
+  /* ---------- in-case-study interactives ----------
+     The Stratum month-end sorter and the Opportunity Hub pipeline live
+     inside their case-study drawers. Sample / illustrative items only. */
+  var SORTER_HTML =
+    '<div class="demo-card" id="stratum-demo">' +
+    '<p class="demo-label">TRY IT - STRATUM AI - A SIMPLIFIED DEMO</p>' +
+    '<h3 class="demo-title">Month end, before Stratum.</h3>' +
+    '<p class="demo-sub">Twelve emails chasing documents. Tap <strong>Sort the month</strong> and watch the mess go where it belongs. Sample items, not real client data.</p>' +
+    '<div class="demo-chase" id="demo-chase" aria-live="polite">' +
+    '<span class="chase-pill">&ldquo;Receipt??&rdquo; &times; 4</span>' +
+    '<span class="chase-pill">&ldquo;Bank statement?&rdquo; &times; 3</span>' +
+    '<span class="chase-pill">&ldquo;Trust account doesn&rsquo;t balance&rdquo; &times; 5</span>' +
+    '</div>' +
+    '<div class="demo-pile" id="demo-pile">' +
+    '<button class="receipt" data-bin="receipts" type="button">Rent receipt - Unit 4B</button>' +
+    '<button class="receipt" data-bin="bank" type="button">Bank statement - March</button>' +
+    '<button class="receipt" data-bin="trust" type="button">Trust ledger - deposit</button>' +
+    '<button class="receipt" data-bin="receipts" type="button">Repair invoice - plumber</button>' +
+    '<button class="receipt" data-bin="bank" type="button">Bank statement - April</button>' +
+    '<button class="receipt" data-bin="trust" type="button">Trust ledger - refund</button>' +
+    '</div>' +
+    '<div class="demo-bins">' +
+    '<div class="bin" data-bin="receipts"><strong>Receipts</strong><span class="bin-count" id="count-receipts">0 / 2</span></div>' +
+    '<div class="bin" data-bin="bank"><strong>Bank statements</strong><span class="bin-count" id="count-bank">0 / 2</span></div>' +
+    '<div class="bin" data-bin="trust"><strong>Trust account</strong><span class="bin-count" id="count-trust">0 / 2</span></div>' +
+    '</div>' +
+    '<div class="demo-actions">' +
+    '<button class="btn btn-primary" id="demo-sort" type="button">Sort the month &rarr;</button>' +
+    '<button class="btn btn-ghost" id="demo-reset" type="button">Mess it up again</button>' +
+    '</div>' +
+    '<p class="demo-result" id="demo-result" aria-live="polite">6 documents. 3 piles. 0 chasing emails left.</p>' +
+    '<p class="demo-proof">That is the whole pitch. The real product does this at scale - <a href="https://www.youtube.com/watch?v=WVMXBWdyw9A" target="_blank" rel="noopener">watch the 2m 24s demo &nearr;</a></p>' +
+    '</div>';
+
+  var PIPELINE_HTML =
+    '<div class="pipeline" id="opp-pipeline">' +
+    '<p class="pipeline-label">TRY IT - THE PIPELINE, IN FOUR MOVES - ILLUSTRATIVE, NOT LIVE DATA</p>' +
+    '<div class="pipeline-steps">' +
+    '<div class="pipe-step" data-step="0"><strong>1 - Source</strong><span>Finds leads</span></div>' +
+    '<div class="pipe-step" data-step="1"><strong>2 - Verify</strong><span>Checks they are real</span></div>' +
+    '<div class="pipe-step" data-step="2"><strong>3 - Match</strong><span>Pairs lead to student</span></div>' +
+    '<div class="pipe-step" data-step="3"><strong>4 - Deliver</strong><span>Into their tracker</span></div>' +
+    '</div>' +
+    '<div class="pipeline-bar"><span id="pipeline-fill"></span></div>' +
+    '<p class="pipeline-out" id="pipeline-out">Idle. The real system runs Monday to Saturday and went from v3 to v7 on live usage.</p>' +
+    '<button class="btn btn-primary" id="pipeline-run" type="button">Run the pipeline &rarr;</button>' +
+    '</div>';
+
+  function initSorter(root) {
+    var demo = root.querySelector('#stratum-demo');
+    if (!demo) return;
+    var receipts = Array.prototype.slice.call(demo.querySelectorAll('.receipt'));
+    var counts = { receipts: 0, bank: 0, trust: 0 };
+    var totals = { receipts: 2, bank: 2, trust: 2 };
+    var result = demo.querySelector('#demo-result');
+    var sortBtn = demo.querySelector('#demo-sort');
+    var resetBtn = demo.querySelector('#demo-reset');
+    function renderCounts() {
+      Object.keys(counts).forEach(function (k) {
+        var el = demo.querySelector('#count-' + k);
+        if (el) el.textContent = counts[k] + ' / ' + totals[k];
+        var bin = demo.querySelector('.bin[data-bin="' + k + '"]');
+        if (bin) bin.classList.toggle('filled', counts[k] === totals[k]);
+      });
+      var done = receipts.filter(function (r) { return r.classList.contains('sorted'); }).length;
+      if (done === receipts.length) {
+        demo.classList.add('sorted');
+        if (result) result.textContent = 'Sorted. 6 documents, 3 piles, 0 chasing emails left. That is what Stratum does at scale.';
+      } else if (result) {
+        result.textContent = done + ' of 6 documents sorted. Keep going.';
+      }
+    }
+    function sortOne(r, delay) {
+      setTimeout(function () {
+        if (r.classList.contains('sorted')) return;
+        r.classList.add('sorted');
+        counts[r.getAttribute('data-bin')]++;
+        renderCounts();
+      }, delay || 0);
+    }
+    receipts.forEach(function (r) { r.addEventListener('click', function () { sortOne(r, 0); }); });
+    if (sortBtn) sortBtn.addEventListener('click', function () {
+      receipts.forEach(function (r, i) { sortOne(r, prefersReduced ? 0 : i * 260); });
+    });
+    if (resetBtn) resetBtn.addEventListener('click', function () {
+      receipts.forEach(function (r) { r.classList.remove('sorted'); });
+      counts = { receipts: 0, bank: 0, trust: 0 };
+      demo.classList.remove('sorted');
+      if (result) result.textContent = '6 documents. 3 piles. 0 chasing emails left.';
+      renderCounts();
+    });
+    renderCounts();
+  }
+
+  function initPipeline(root) {
+    var runBtn = root.querySelector('#pipeline-run');
+    var fill = root.querySelector('#pipeline-fill');
+    var out = root.querySelector('#pipeline-out');
+    var steps = root.querySelectorAll('.pipe-step');
+    if (!runBtn || !fill || !out) return;
+    var running = false;
+    var messages = [
+      '1 - Source: finding internship leads...',
+      '2 - Verify: checking each lead is real before anyone sees it...',
+      '3 - Match: pairing leads to the students they fit, not the first few...',
+      '4 - Deliver: into each student\u2019s own tracker. Done: 10 applications in the first 3 weeks.'
+    ];
+    runBtn.addEventListener('click', function () {
+      if (running) return;
+      running = true;
+      steps.forEach(function (s) { s.classList.remove('active'); });
+      fill.style.width = '0%';
+      var i = 0;
+      function next() {
+        if (i >= steps.length) { running = false; return; }
+        steps[i].classList.add('active');
+        out.textContent = messages[i];
+        fill.style.width = ((i + 1) / steps.length * 100) + '%';
+        i++;
+        setTimeout(next, prefersReduced ? 60 : 750);
+      }
+      next();
+    });
+  }
+
   /* ---------- case-study drawer ---------- */
   var CASES = {
     'opp-hub': {
       title: 'Opportunity Hub',
-      meta: 'Builder · Tetr Careers Council · Oct 2026 — present',
+      meta: 'Builder - Tetr Careers Council - Oct 2026 to present',
       problem: 'Tetr students kept hearing about internships too late, or never at all. Leads were scattered across channels, unverified, and the same few students kept getting them. As VP Career Labs, I was hearing the same complaint every week.',
       did: [
         'Built a four-agent AI system that sources internship leads, verifies them, and delivers matched leads to each student\u2019s own tracker.',
@@ -81,11 +209,13 @@
       ],
       result: '10 student applications in the system\u2019s first three weeks.',
       learned: 'The hard part was not finding leads. It was deciding fairly who saw them first, and being honest about what the system could and couldn\u2019t verify.',
-      links: []
+      links: [],
+      extra: PIPELINE_HTML,
+      interactive: 'pipeline'
     },
     'stratum': {
       title: 'Stratum AI',
-      meta: 'Co-founder · Capstone · AI finance team for small businesses',
+      meta: 'Co-founder - Capstone - AI finance team for small businesses',
       problem: 'Month end for a small landlord or their accountant is a mess of chasing receipts and reconciling trust accounts by hand. Receipts live in email, statements live somewhere else, and the trust account has to reconcile exactly. Chasing documents eats the whole month.',
       did: [
         'Co-founded Stratum AI, an AI finance team for small property businesses and the accountants who serve them.',
@@ -98,16 +228,18 @@
       links: [
         { label: 'stratumai.co', href: 'https://www.stratumai.co' },
         { label: 'Watch the 2m 24s demo', href: 'https://www.youtube.com/watch?v=WVMXBWdyw9A' }
-      ]
+      ],
+      extra: SORTER_HTML,
+      interactive: 'sorter'
     },
     'mozaic': {
       title: 'Mozaic Bags',
-      meta: 'Co-founder · Direct-to-consumer bag brand · Gurugram, India',
+      meta: 'Co-founder - Direct-to-consumer bag brand - Gurugram, India',
       problem: 'A bag brand with no proof anyone wanted it, and a supply chain split across India and Kenya. Starting with a logo would have been the easy, wrong move.',
       did: [
         'Ran 50+ customer interviews before launch, to find out what people actually carried, paid for, and complained about.',
         'Coordinated supplier and production partnerships across India and Kenya, managing timelines and deliverables in two markets at once.',
-        'Built a Chatbase customer-service chatbot that scaled from 2 to 50 resolved enquiries a day.',
+        'Built a Chatbase customer-service chatbot that went from 1-2 resolved enquiries a day to 50 a day.',
         'Structured the inventory databases, integrated the Shopify backend, and ran manufacturer negotiations.'
       ],
       result: '50+ interviews, a working brand and store, and a chatbot handling 50 customer enquiries a day.',
@@ -116,7 +248,7 @@
     },
     'tech-safari': {
       title: 'Tech Safari',
-      meta: 'Operations Intern · May — Dec 2025 · Remote',
+      meta: 'Operations Intern - Sep to Dec 2025, part-time - Remote',
       problem: 'Client work lived in people\u2019s heads. Onboarding, finance and follow-ups had no single source of truth, so the same questions got asked twice and things got dropped.',
       did: [
         'Rebuilt the company CRM on Notion from scratch, giving leadership operational visibility they did not have before.',
@@ -130,7 +262,7 @@
     },
     'go-yapp': {
       title: 'Go Yapp',
-      meta: 'Marketing & Fundraising Intern · May — Jun 2026 · Kenya, in person',
+      meta: 'Marketing and Fundraising Intern - May to Jun 2026 - Kenya, in person',
       problem: 'Go Yapp is a mental-health therapy solution with a real product, but almost nobody had heard of it, and there was no proof that real users wanted it.',
       did: [
         'Made AI-generated content for Go Yapp, aimed at the people who actually needed a therapy app, not at other marketers.',
@@ -144,7 +276,7 @@
     },
     'lifesmart': {
       title: 'Growth-os / LifeSMART',
-      meta: 'Builder · Live product',
+      meta: 'Builder - Live product',
       problem: 'Goals, habits and journals lived in five different apps, so none of them stuck. I wanted one place that treated a person\u2019s ambitions as one system.',
       did: [
         'Built and shipped LifeSMART OS, a goal, habit and journal app, live at lifesmartos.vercel.app.',
@@ -157,6 +289,20 @@
         { label: 'lifesmartos.vercel.app', href: 'https://lifesmartos.vercel.app' },
         { label: 'longdistanceishard.vercel.app', href: 'https://longdistanceishard.vercel.app' }
       ]
+    },
+    'fishlist': {
+      title: 'FishList',
+      meta: 'Investment Analyst - Part-time - Sep 2025 to Feb 2026 - Singapore, remote',
+      problem: 'A fish marketplace growing fast, with no clear picture of where users dropped off in the funnel or which campaigns were actually working.',
+      did: [
+        'Analysed user acquisition funnels using Microsoft Clarity heatmaps to find where prospects dropped off.',
+        'Maintained weekly performance dashboards across TikTok, Instagram and LinkedIn, turning behavioural analytics into concrete campaign decisions.',
+        'Tracked campaign performance weekly using platform analytics, heatmaps and session recordings.'
+      ],
+      result: 'Weekly performance dashboards and funnel recommendations were adopted into the platform growth strategy.',
+      learned: 'The work that mattered most was the least visible: a dashboard nobody asked for, updated every week, until the team started making decisions from it.',
+      links: [],
+      permissionNote: 'Short case. Sharing permission for FishList employer material is unconfirmed, so no deck or screenshots are published here. Confirm with Linda before adding any.'
     }
   };
 
@@ -172,6 +318,7 @@
     var linksHtml = c.links.length ? '<div class="drawer-links">' + c.links.map(function (l) {
       return '<a class="btn btn-ghost" href="' + l.href + '" target="_blank" rel="noopener">' + l.label + ' &nearr;</a>';
     }).join('') + '</div>' : '';
+    var permHtml = c.permissionNote ? '<p class="permission-note">' + c.permissionNote + '</p>' : '';
     drawerContent.innerHTML =
       '<h2 id="drawer-title">' + c.title + '</h2>' +
       '<p class="drawer-meta">' + c.meta + '</p>' +
@@ -179,8 +326,10 @@
       '<h4>What I did</h4><ul>' + c.did.map(function (d) { return '<li>' + d + '</li>'; }).join('') + '</ul>' +
       '<h4>What happened</h4><p><strong>' + c.result + '</strong></p>' +
       '<h4>What I learned</h4><p>' + c.learned + '</p>' +
-      linksHtml +
+      (c.extra || '') + linksHtml + permHtml +
       '<p class="honest-note">Every number here is one I can defend in an interview. Where I don\u2019t have a verified number, I say so instead of inventing one.</p>';
+    if (c.interactive === 'sorter') initSorter(drawerContent);
+    if (c.interactive === 'pipeline') initPipeline(drawerContent);
     drawer.hidden = false;
     requestAnimationFrame(function () {
       drawer.classList.add('open');
@@ -217,34 +366,37 @@
 
   /* ---------- roles ---------- */
   var ROLES = [
-    { company: 'Opportunity Hub', meta: 'Builder · Tetr Careers Council · Oct 2026 — present · Remote', bullets: [
+    { company: 'Opportunity Hub', meta: 'Builder - Tetr Careers Council - Oct 2026 to present - Remote', bullets: [
       'Built a <strong>four-agent AI system</strong> that sources, verifies and delivers matched internship leads to individual student trackers, running Monday to Saturday.',
       'Generated <strong>10 student applications in the first three weeks</strong>; iterated from v3 to v7 based on live usage.',
       'Fixed a lead distribution imbalance so opportunities were shared more equitably, not hoarded by the first few students.'
     ]},
-    { company: 'Go Yapp', meta: 'Marketing & Fundraising Intern · May — Jun 2026 · Kenya, in person', bullets: [
+    { company: 'Go Yapp', meta: 'Marketing and Fundraising Intern - May to Jun 2026 - Kenya, in person', bullets: [
       'Led marketing strategy for <strong>Go Yapp, a mental-health therapy solution</strong>, making AI-generated content <strong>for</strong> Go Yapp.',
       'Pitched <strong>30+ TikTok creators</strong>, achieving a <strong>17% response rate</strong>.',
       'Supported beta validation with <strong>1,001 users</strong> and a 15-person focus group.',
       'Prepared investor-facing fundraising documentation from early product traction.'
     ]},
-    { company: 'FishList', meta: 'Marketing & Creative Intern · Aug 2025 — Feb 2026 · Singapore', bullets: [
+    { company: 'FishList', meta: 'Investment Analyst - Part-time - Sep 2025 to Feb 2026 - Singapore, remote', bullets: [
       'Analysed user acquisition funnels using <strong>Microsoft Clarity heatmaps</strong> to find where prospects dropped off; recommendations were adopted into the growth strategy.',
       'Maintained <strong>weekly performance dashboards</strong> across TikTok, Instagram and LinkedIn, turning behavioural analytics into concrete campaign decisions.',
       'Tracked campaign performance weekly using platform analytics, heatmaps and session recordings.'
     ]},
-    { company: 'Tech Safari', meta: 'Operations Intern · May — Dec 2025 · Remote', bullets: [
+    { company: 'Tech Safari', meta: 'Operations Intern - Sep to Dec 2025 - Part-time - Remote', bullets: [
       'Rebuilt the company <strong>CRM on Notion from scratch</strong>, giving leadership operational visibility they did not have before.',
       'Built <strong>Zapier automations</strong> across internal workflows and wrote <strong>SOPs</strong> for onboarding and finance.',
       'Reported to the Chief of Staff and shadowed the founder on strategic and operational decisions.'
     ]},
-    { company: 'Differ', meta: 'Consultant · May — Jun 2025 · Oslo', bullets: [
-      'Researched <strong>5 potential expansion markets</strong> and delivered a <strong>4,000-word competitive analysis</strong> covering consumer behaviour, market entry barriers and strategic recommendations.',
-      'Conducted SWOT and competitor analysis to propose a market expansion and pricing strategy.'
+    { company: 'Mozaic Bags', meta: 'Co-founder - Feb 2025 to present - Gurugram, India', bullets: [
+      'Ran <strong>50+ customer interviews</strong> before launch, to find out what people actually carried, paid for, and complained about.',
+      'Coordinated supplier and production partnerships across <strong>India and Kenya</strong>.',
+      'Built a Chatbase customer-service chatbot that went from <strong>1-2 to 50 resolved enquiries a day</strong>.',
+      'Structured inventory databases, integrated the Shopify backend, and ran manufacturer negotiations.'
     ]},
-    { company: 'LifeSmart Learning', meta: 'Digital Operations · Jan — Apr 2024 · Nairobi', bullets: [
-      'Built the website, managed the community, and ran email and flyer campaigns.',
-      'Ran day-to-day digital operations for a learning community in Nairobi.'
+    { company: 'Differ / X-Culture', meta: 'Global Virtual Consultant - Jun 2022 - Remote', bullets: [
+      'Researched <strong>5 potential expansion markets</strong> and delivered a <strong>4,000-word competitive analysis</strong> covering consumer behaviour, market entry barriers and strategic recommendations.',
+      'Worked as part of the <strong>X-Culture Global Collaboration Project</strong>, June 2022, in a global virtual team.',
+      'Received the Differ Certificate of Collaboration for the contribution.'
     ]}
   ];
   var panel = document.getElementById('role-panel');
