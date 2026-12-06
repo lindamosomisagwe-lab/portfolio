@@ -208,6 +208,7 @@ a{color:inherit}
 .art-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .art-card{background:var(--card);border:1.5px solid var(--ink);border-radius:var(--radius);padding:24px;transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
 .art-card:hover{transform:translate(-3px,-3px);box-shadow:var(--shadow-pop-sm)}
+.art-card img.art-img{width:100%;aspect-ratio:4/3;object-fit:cover;border:1.5px solid var(--ink);border-radius:calc(var(--radius) - 4px);margin-bottom:14px}
 .art-card h3{font-family:var(--serif);font-size:1.35rem;font-weight:600;font-style:italic;line-height:1.2;margin-bottom:8px}
 .art-card .art-medium{font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--orange);margin-bottom:10px}
 .art-card p{color:var(--ink-2);font-size:.98rem}
@@ -237,9 +238,9 @@ a{color:inherit}
 .award .award-date{font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--orange)}
 
 /* ---------- real photo galleries (About + Awards) ---------- */
-.photo-gallery{margin-top:72px}
-.photo-gallery h3,.award-photos h3{font-family:var(--serif);font-size:1.7rem;font-weight:600;line-height:1.2;margin-bottom:8px}
-.photo-gallery>p{color:var(--ink-2);margin-bottom:24px;max-width:62ch}
+.context-photos{margin-top:56px}
+.context-photos h3,.award-photos h3{font-family:var(--serif);font-size:1.7rem;font-weight:600;line-height:1.2;margin-bottom:8px}
+.context-photos>p{color:var(--ink-2);margin-bottom:24px;max-width:62ch}
 .photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .photo-item{margin:0;background:var(--card);border:1.5px solid var(--ink);border-radius:var(--radius);overflow:hidden}
 .photo-item img{width:100%;aspect-ratio:4/5;object-fit:cover}
