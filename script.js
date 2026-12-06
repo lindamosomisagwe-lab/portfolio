@@ -464,3 +464,63 @@
     if (e.target === lightbox || e.target.tagName === 'FIGURE') closeLightbox();
   });
 })();
+
+/* ---------- design scroller: vanilla translation of the
+   interactive video portfolio scroller. Scroll maps to the active
+   item; the menu list and the media track move in sync. ---------- */
+(function () {
+  'use strict';
+  var scroller = document.getElementById('design-scroller');
+  if (!scroller) return;
+  var items = Array.prototype.slice.call(document.querySelectorAll('.scroller-item'));
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.scroller-slide'));
+  var count = document.getElementById('scroller-count');
+  var prevBtn = document.getElementById('scroller-prev');
+  var nextBtn = document.getElementById('scroller-next');
+  var total = items.length;
+  var activeIndex = 0;
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function render(index) {
+    activeIndex = index;
+    scroller.style.setProperty('--scroller-active', index);
+    items.forEach(function (item, i) {
+      item.classList.toggle('is-active', i === index);
+      item.classList.toggle('is-past', i < index);
+      item.setAttribute('aria-current', i === index ? 'true' : 'false');
+    });
+    slides.forEach(function (slide, i) {
+      slide.classList.toggle('is-active', i === index);
+    });
+    if (count) count.textContent = ('0' + (index + 1)).slice(-2);
+    if (prevBtn) prevBtn.disabled = index === 0;
+    if (nextBtn) nextBtn.disabled = index === total - 1;
+  }
+  function scrollToIndex(index) {
+    var rect = scroller.getBoundingClientRect();
+    var scrollable = scroller.clientHeight - window.innerHeight;
+    var absoluteTop = window.scrollY + rect.top;
+    var target = absoluteTop + (index / (total - 1)) * scrollable;
+    window.scrollTo({ top: target, behavior: reduced ? 'auto' : 'smooth' });
+  }
+  function onScroll() {
+    var rect = scroller.getBoundingClientRect();
+    var scrollable = rect.height - window.innerHeight;
+    if (scrollable <= 0) return;
+    var progress = Math.max(0, Math.min(1, -rect.top / scrollable));
+    var index = Math.round(progress * (total - 1));
+    if (index !== activeIndex) render(index);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  items.forEach(function (item, i) {
+    item.addEventListener('click', function () { scrollToIndex(i); });
+    item.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); scrollToIndex(i); }
+    });
+  });
+  if (prevBtn) prevBtn.addEventListener('click', function () { scrollToIndex(Math.max(0, activeIndex - 1)); });
+  if (nextBtn) nextBtn.addEventListener('click', function () { scrollToIndex(Math.min(total - 1, activeIndex + 1)); });
+  render(0);
+  onScroll();
+})();
