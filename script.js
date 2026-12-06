@@ -5,33 +5,42 @@
 // Define work database for split screen details
 const WORK_DATABASE = [
   {
+    company: "Opportunity Hub",
+    role: "Builder · TETR Careers Council",
+    date: "Oct 2026 - Present | Remote",
+    bullets: [
+      "Built a four-agent AI system that sources, verifies and delivers matched internship leads to individual student trackers — running Monday–Saturday for TETR students across <span class='stat-highlight'>5</span> countries.",
+      "Generated <span class='stat-highlight'>10</span> student applications in the system's first three weeks; iterated from v3 to v7 based on live usage data.",
+      "Fixed a lead distribution imbalance where the top 5 students held <span class='stat-highlight'>48%</span> of all leads — shipped a re-ranking fix to distribute opportunities more equitably."
+    ]
+  },
+  {
     company: "Go Yapp",
     role: "Marketing & Fundraising Intern",
     date: "May 2026 - Jun 2026 | Remote",
     bullets: [
       "Led marketing strategy for an AI video content platform.",
-      "Supported beta validation with <span class='stat-highlight'>1,001</span> users.",
-      "Prepared investor-facing fundraising documentation for growth-stage conversations."
+      "Supported beta validation with <span class='stat-highlight'>1,001</span> users and a focus group of 15.",
+      "Executed personalised outbound outreach to 30+ TikTok creators, achieving a 17% response rate."
     ]
   },
   {
     company: "Fishlist",
-    role: "Marketing Intern",
-    date: "Jan 2026 - Feb 2026 | Singapore",
+    role: "Marketing & Creative Intern",
+    date: "Aug 2025 - Feb 2026 | Singapore",
     bullets: [
-      "Executed multi-platform content strategy across TikTok, Reddit, Instagram, and LinkedIn.",
-      "Edited short-form video and built weekly performance reports for the ornamental fish trade."
+      "Analysed user acquisition funnels using Microsoft Clarity heatmaps to identify where prospects dropped off; recommendations were adopted into the platform's growth strategy.",
+      "Maintained weekly performance dashboards across TikTok, Instagram and LinkedIn; translated behavioural analytics into concrete campaign decisions."
     ]
   },
   {
     company: "Tech Safari",
     role: "Operations Intern",
-    date: "Sep 2025 - Dec 2025 | Nairobi",
+    date: "May 2025 - Dec 2025 | Remote",
     bullets: [
-      "Reduced staff workload and improved response times by building and deploying a Chatbase AI chatbot for a live international clientele event.",
+      "Deployed an AI chatbot scaling from 2 to <span class='stat-highlight'>50</span> resolved customer queries per day.",
       "Rebuilt the company CRM on Notion from scratch, giving leadership operational visibility they did not have before.",
-      "Built Zapier automations to cut manual overhead.",
-      "Wrote SOPs for onboarding and finance workflows."
+      "Built Zapier automations to cut manual overhead and wrote SOPs for onboarding and finance workflows."
     ]
   },
   {
@@ -39,7 +48,7 @@ const WORK_DATABASE = [
     role: "Consultant",
     date: "May 2025 - Jun 2025 | Oslo / Remote",
     bullets: [
-      "Conducted SWOT and competitor analysis to propose a market expansion and pricing strategy."
+      "Conducted SWOT and competitor analysis to propose a market expansion and pricing strategy for a Nordic SaaS company."
     ]
   },
   {
