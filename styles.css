@@ -265,6 +265,8 @@ a{color:inherit}
     max-width:1120px;
     margin:0 auto;
     padding:28px 20px 8px;
+    position:relative;
+    min-height:clamp(380px,52vw,520px);
   }
   .hero-artifact .avail{
     display:inline-flex;align-items:center;gap:9px;
@@ -287,9 +289,7 @@ a{color:inherit}
 
   .hero-artifact .name-row{
     display:flex;align-items:center;gap:22px;
-    margin-top:0;
-    position:relative;
-    z-index:1;
+    margin-top:16px;
     transform:translateX(calc(var(--pull,0) * -46px));
     transition:transform .18s linear;
   }
@@ -315,22 +315,22 @@ a{color:inherit}
     to{opacity:1;transform:translateY(0) rotate(0) scale(1)}
   }
   .hero-artifact .portrait{
-    display:block;
-    width:clamp(160px, 20vw, 220px);
-    aspect-ratio:1/1;
-    border-radius:999px;
+    position:absolute;
+    right:clamp(0px, 3vw, 48px);
+    bottom:0;
+    width:clamp(240px, 28vw, 360px);
+    aspect-ratio:3/4;
+    border-radius:999px 999px 0 0;
     overflow:hidden;
-    border:4px solid var(--ha-cream);
-    box-shadow:0 14px 42px rgba(0,0,0,.5), 0 0 0 8px rgba(255,246,232,.1);
-    margin:0 0 -52px 0;
-    position:relative;
+    border:none;
+    margin:0;
     z-index:2;
     opacity:0;
-    animation:portraitIn .8s ease .3s forwards;
-    transform:rotate(2deg);
+    animation:portraitIn .9s ease .4s forwards;
+    transform:translateY(12px);
   }
-  @keyframes portraitIn{from{opacity:0;transform:rotate(2deg) translateY(20px) scale(.92)}to{opacity:1;transform:rotate(2deg) translateY(0) scale(1)}}
-  .hero-artifact .portrait img{width:100%;height:100%;object-fit:cover;object-position:center center}
+  @keyframes portraitIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+  .hero-artifact .portrait img{width:100%;height:100%;object-fit:cover;object-position:top center}
 
   .hero-artifact .headline{
     font-family:"Playfair Display", Georgia, serif;
@@ -344,6 +344,7 @@ a{color:inherit}
   .hero-artifact .headline-row{
     display:flex;align-items:flex-end;gap:28px;
     margin-top:4px;
+    max-width:clamp(380px,62%,700px);
     transform:translateX(calc(var(--pull,0) * 40px));
     transition:transform .18s linear;
   }
@@ -351,11 +352,11 @@ a{color:inherit}
   .hero-artifact .sub{
     font-size:clamp(16px,2.4vw,19px);
     line-height:1.55;
-    max-width:52ch;
+    max-width:clamp(380px,58%,600px);
     margin:8px 0 0;
     color:#ffeedd;
   }
-  .hero-artifact .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+  .hero-artifact .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px;max-width:clamp(380px,58%,600px)}
   .hero-artifact .btn{
     display:inline-flex;align-items:center;justify-content:center;gap:8px;
     min-height:48px;padding:12px 22px;border-radius:999px;
