@@ -20,7 +20,7 @@
 }
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{background:var(--burgundy);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{background:#7d1120;color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{max-width:100%;display:block}
 a{color:inherit}
 ::selection{background:var(--magenta);color:#fff}
@@ -227,16 +227,16 @@ a{color:inherit}
     --ha-magenta:#ff5c8a;
     --ha-gold:#f2b04e;
     --ha-card:#fffaf1;
-    --ha-gridbg:#fff6e8;
-    --ha-gridink:#2b0f16;
-    --ha-gridmuted:#6d4a52;
+    --ha-gridbg:#7d1120;
+    --ha-gridink:#fff6e8;
+    --ha-gridmuted:rgba(255,246,232,.65);
     --ha-radius:18px;
   }
   @media (prefers-color-scheme: dark){
     .hero-artifact{
-      --ha-gridbg:#1d0a10;
+      --ha-gridbg:#500d16;
       --ha-gridink:#fff3e2;
-      --ha-gridmuted:#c9a7ae;
+      --ha-gridmuted:rgba(255,243,226,.65);
       --ha-card:#2a1119;
     }
   }
@@ -445,7 +445,7 @@ a{color:inherit}
   .hero-artifact .ribbon-hint{text-align:center;color:#ffcdb2;font-size:13px;margin:4px 0 26px}
 
   /* ---------- GRID ---------- */
-  .hero-artifact .grid-section{background:var(--ha-gridbg);color:var(--ha-gridink);padding:56px 20px 64px}
+  .hero-artifact .grid-section{background:var(--ha-gridbg);color:var(--ha-gridink);padding:56px 20px 64px;border-top:1px solid rgba(255,246,232,.1)}
   .hero-artifact .grid-inner{max-width:1120px;margin:0 auto}
   .hero-artifact .grid-inner h2{
     font-family:"Playfair Display",Georgia,serif;
