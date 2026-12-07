@@ -677,14 +677,14 @@ a{color:inherit}
 /* Global text to cream so everything reads on dark red */
 body{color:#fff6e8}
 
-/* Strip cream card containers */
+/* Strip cream card containers — seamless body bg flows through */
 .section{padding:60px 0}
 .section .container{
   background:transparent;
   box-shadow:none;
   border-radius:0;
   color:#fff6e8;
-  border-top:1px solid rgba(255,246,232,.12);
+  border-top:none;
 }
 
 /* Section labels: gold accent on dark */
@@ -695,15 +695,16 @@ body{color:#fff6e8}
 .huge{color:#fff6e8}
 h2,h3,h4{color:#fff6e8}
 
-/* Deck / work cards on dark bg */
+/* Deck / work cards — deep plum third colour */
 .deck-card{
-  background:rgba(255,246,232,.06);
+  background:#1e0a13;
   border:1px solid rgba(255,246,232,.14);
   color:#fff6e8;
+  box-shadow:0 8px 28px rgba(0,0,0,.35);
 }
 .deck-card:nth-child(3n+2),
 .deck-card:nth-child(3n){
-  background:rgba(255,246,232,.09);
+  background:#1e0a13;
 }
 .card-num,.card-kicker,.card-meta,.think-kicker{color:#f2b04e}
 .card-one{color:#fff6e8 !important}
