@@ -222,3 +222,24 @@ document.addEventListener('DOMContentLoaded', function () {
   window.addEventListener('scroll', onScroll, { passive:true });
   onScroll();
 })();
+
+/* What I can do, Bounce Cards, Dec 7 2026 */
+
+      // Tap / click support for touch screens: replay the bounce on tap,
+      // since phones have no hover. Keyboard focus gets the same via CSS.
+      document.querySelectorAll('.wicd-bcard').forEach(function (card) {
+        function bounce() {
+          card.classList.remove('is-bounced');
+          // restart the CSS animation
+          void card.offsetWidth;
+          card.classList.add('is-bounced');
+        }
+        card.addEventListener('click', bounce);
+        card.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); bounce(); }
+        });
+        card.addEventListener('animationend', function () {
+          card.classList.remove('is-bounced');
+        });
+      });
+    
