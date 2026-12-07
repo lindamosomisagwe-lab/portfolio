@@ -317,7 +317,7 @@ a{color:inherit}
   .hero-artifact .portrait{
     position:absolute;
     right:clamp(20px, 4vw, 60px);
-    bottom:160px;
+    bottom:240px;
     width:clamp(170px, 19vw, 240px);
     aspect-ratio:3/4;
     border-radius:999px;
