@@ -668,3 +668,84 @@ a{color:inherit}
 .wicd-hint{font-size:.88rem;color:rgba(253,246,236,.75);margin-bottom:18px}
 
 .wicd-cta{text-decoration:none}
+
+/* =========================================================
+   Seamless dark canvas — Dec 7 2026
+   Strip all cream card sections; unify body top-to-bottom
+   ========================================================= */
+
+/* Global text to cream so everything reads on dark red */
+body{color:#fff6e8}
+
+/* Strip cream card containers */
+.section{padding:60px 0}
+.section .container{
+  background:transparent;
+  box-shadow:none;
+  border-radius:0;
+  color:#fff6e8;
+  border-top:1px solid rgba(255,246,232,.12);
+}
+
+/* Section labels: gold accent on dark */
+.section-label{color:#f2b04e}
+.section-intro{color:rgba(255,246,232,.78)}
+
+/* Main headings */
+.huge{color:#fff6e8}
+h2,h3,h4{color:#fff6e8}
+
+/* Deck / work cards on dark bg */
+.deck-card{
+  background:rgba(255,246,232,.06);
+  border:1px solid rgba(255,246,232,.14);
+  color:#fff6e8;
+}
+.deck-card:nth-child(3n+2),
+.deck-card:nth-child(3n){
+  background:rgba(255,246,232,.09);
+}
+.card-num,.card-kicker,.card-meta,.think-kicker{color:#f2b04e}
+.card-one{color:#fff6e8 !important}
+.card-detail p{color:rgba(255,246,232,.82)}
+.expand-btn{
+  color:#f2b04e;
+  border-top-color:rgba(255,246,232,.18);
+}
+
+/* Proof / stats inside cards */
+.proof-num{color:#fff6e8}
+.proof-label{color:rgba(255,246,232,.72)}
+
+/* Hero proof row already on dark */
+.hero-proof{background:transparent;box-shadow:none}
+
+/* Skill chips */
+.chips span{
+  background:rgba(255,246,232,.1);
+  color:#fff6e8;
+}
+.skill-group:nth-of-type(2) .chips span{background:rgba(255,100,138,.18)}
+
+/* Nav prev/next buttons */
+.deck-nav button{background:rgba(255,246,232,.1);border-color:rgba(255,246,232,.2);color:#fff6e8}
+.dots button{background:rgba(255,246,232,.3)}
+.dots button.active{background:#f2b04e}
+
+/* Education section — already dark, just strip container */
+#education .container{background:transparent;box-shadow:none;border-radius:0}
+.edu-grid h3{color:#fff6e8}
+.edu-grid ul,.edu-grid p{color:rgba(255,246,232,.78)}
+.edu-banner img{background:rgba(255,246,232,.08);border-radius:12px}
+.edu-banner figcaption{color:rgba(255,246,232,.6)}
+
+/* Contact section */
+#contact .container{background:transparent;box-shadow:none;border-radius:0}
+#contact .section-intro,#contact .contact-note{color:rgba(255,246,232,.78)}
+#contact .btn-ghost{border-color:rgba(255,246,232,.55);color:#fff6e8}
+
+/* Footer */
+.site-footer{background:transparent;border-top:1px solid rgba(255,246,232,.12)}
+
+/* Journal section label (duplicate rule in original) */
+#journal .section-label{color:#f2b04e}
