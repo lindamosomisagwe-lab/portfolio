@@ -464,6 +464,19 @@ a{color:inherit}
     .hero-artifact .name-row{gap:14px}
     .hero-artifact .ribbon-head{flex-direction:column;align-items:flex-start}
   }
+
+  @media (max-width:640px){
+    .hero-artifact .helix-stage{height:320px;perspective:800px}
+    .hero-artifact .helix-card{width:168px}
+    .hero-artifact .helix-card img{height:96px}
+    .hero-artifact .helix-card .cap{padding:10px 12px 12px}
+    .hero-artifact .helix-card .cap b{font-size:18px}
+    .hero-artifact .helix-card .cap strong{font-size:12px}
+    .hero-artifact .helix-card .cap span{font-size:12.5px}
+    .hero-artifact .ribbon-head{flex-direction:column;align-items:flex-start;gap:10px}
+    .hero-artifact .ribbon-controls{flex-wrap:wrap}
+  }
+
   @media (prefers-reduced-motion: reduce){
     .hero-artifact .name-letter{animation:none;opacity:1;transform:none}
     .hero-artifact .portrait{animation:none;opacity:1}
@@ -516,6 +529,18 @@ a{color:inherit}
       /* ---------- Bounce cards ---------- */
       .wicd-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
       @media (max-width:860px){.wicd-grid{grid-template-columns:1fr;max-width:520px}}
+      .wicd-nav{display:none}
+      @media (max-width:640px){
+        .wicd-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:16px;padding:16px 2px 8px;scroll-padding:18px;max-width:none}
+        .wicd-grid::-webkit-scrollbar{display:none}
+        .wicd-bcard{flex:0 0 86%;scroll-snap-align:start}
+        .wicd-nav{display:flex;align-items:center;gap:16px;margin-top:12px}
+        .wicd-nav button{width:36px;height:36px;border-radius:50%;border:1px solid rgba(253,246,236,.4);background:var(--wicd-cream);font-size:1.2rem;line-height:1;cursor:pointer;color:var(--wicd-plum)}
+        .wicd-dots{display:flex;gap:6px;flex-wrap:wrap}
+        .wicd-dots button{width:6px;height:6px;border-radius:50%;border:none;padding:0;background:rgba(253,246,236,.45);cursor:pointer}
+        .wicd-dots button.active{background:var(--wicd-gold-soft)}
+      }
+
 
       .wicd-bcard{
         --tilt:-1.6deg;

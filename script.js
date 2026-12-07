@@ -171,7 +171,7 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 
   function radius(){
-    return stage.clientWidth < 560 ? Math.min(150, stage.clientWidth*0.36) : 250;
+    return stage.clientWidth < 560 ? Math.min(90, stage.clientWidth*0.28) : 250;
   }
 
   function frame(){
@@ -190,7 +190,7 @@ document.addEventListener('DOMContentLoaded', function () {
       var rad = ang * Math.PI/180;
       var x = Math.sin(rad) * r;
       var z = Math.cos(rad) * r;
-      var y = Math.sin(rad) * 34;
+      var y = Math.sin(rad) * (r < 120 ? 22 : 34);
       var depth = (z + r) / (2*r); /* 0 back, 1 front */
       var scale = 0.72 + depth * 0.34;
       var op = 0.35 + depth * 0.65;
@@ -235,4 +235,43 @@ document.addEventListener('DOMContentLoaded', function () {
           card.classList.remove('is-bounced');
         });
       });
-    
+
+/* What I can do, mobile carousel, Dec 7 2026: on mobile only, the grid
+   becomes a swipe carousel with dots and arrows. Bounce motion is
+   unchanged, it is handled by the bounce code above. Desktop grid is
+   untouched because the nav is hidden and the grid is not flex there. */
+(function () {
+  var grid = document.querySelector('.wicd-grid');
+  var nav = document.querySelector('[data-wicd-nav]');
+  if (!grid || !nav) return;
+  var dotsWrap = nav.querySelector('[data-wicd-dots]');
+  var prevBtn = nav.querySelector('[data-wicd-prev]');
+  var nextBtn = nav.querySelector('[data-wicd-next]');
+  var cards = grid.querySelectorAll('.wicd-bcard');
+  if (!cards.length || !dotsWrap) return;
+  cards.forEach(function (card, i) {
+    var dot = document.createElement('button');
+    dot.type = 'button';
+    dot.setAttribute('aria-label', 'Go to card ' + (i + 1));
+    dot.addEventListener('click', function () {
+      grid.scrollTo({ left: card.offsetLeft - grid.offsetLeft - 18, behavior: 'smooth' });
+    });
+    dotsWrap.appendChild(dot);
+  });
+  var dots = dotsWrap.querySelectorAll('button');
+  function cardWidth() {
+    var style = window.getComputedStyle(grid);
+    var gap = parseFloat(style.columnGap || style.gap || 16) || 16;
+    return cards[0].offsetWidth + gap;
+  }
+  function updateDots() {
+    var index = Math.round(grid.scrollLeft / cardWidth());
+    index = Math.max(0, Math.min(index, cards.length - 1));
+    dots.forEach(function (d, i) { d.classList.toggle('active', i === index); });
+  }
+  grid.addEventListener('scroll', updateDots, { passive: true });
+  window.addEventListener('resize', updateDots);
+  if (prevBtn) prevBtn.addEventListener('click', function () { grid.scrollBy({ left: -cardWidth(), behavior: 'smooth' }); });
+  if (nextBtn) nextBtn.addEventListener('click', function () { grid.scrollBy({ left: cardWidth(), behavior: 'smooth' }); });
+  updateDots();
+})();
