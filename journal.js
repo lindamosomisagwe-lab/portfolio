@@ -60,7 +60,7 @@
   function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
 
   /* Spreads. Real facts only, from the portfolio and LinkedIn posts.
-     Backgrounds and prints are LinkedIn photos already in assets/linkedin/.
+     Backgrounds and prints are LinkedIn photos, embedded as base64.
      No invented numbers, no Alex Rider, no sunflowers, no em dashes. */
   var SPREADS = [
     {
