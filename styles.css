@@ -256,6 +256,10 @@ a{color:inherit}
 
   /* ---------- RED FIELD / HERO ---------- */
   .hero-artifact .field{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
     background:
       radial-gradient(900px 500px at 85% -10%, rgba(255,92,138,.28), transparent 60%),
       radial-gradient(700px 500px at -10% 30%, rgba(242,176,78,.14), transparent 55%),
@@ -264,9 +268,9 @@ a{color:inherit}
   .hero-artifact .hero{
     max-width:1120px;
     margin:0 auto;
-    padding:56px 20px 8px;
+    padding:56px 20px 0;
     position:relative;
-    min-height:clamp(380px,52vw,520px);
+    flex:1;
   }
   .hero-artifact .avail{
     display:inline-flex;align-items:center;gap:9px;
