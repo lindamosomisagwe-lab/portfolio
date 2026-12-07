@@ -268,7 +268,7 @@ a{color:inherit}
   .hero-artifact .hero{
     max-width:1120px;
     margin:0 auto;
-    padding:56px 20px 0;
+    padding:96px 20px 0;
     position:relative;
     flex:1;
   }
@@ -372,7 +372,7 @@ a{color:inherit}
   .hero-artifact .btn-primary:hover{background:#fff}
   .hero-artifact .btn-ghost{border-color:rgba(255,246,232,.7);color:var(--ha-cream);background:rgba(0,0,0,.12)}
   .hero-artifact .btn-ghost:hover{background:rgba(0,0,0,.25)}
-  .hero-artifact .links-row{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:16px;font-size:14.5px;font-weight:600}
+  .hero-artifact .links-row{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:16px;margin-bottom:64px;font-size:14.5px;font-weight:600}
   .hero-artifact .links-row a{padding:10px 2px;text-underline-offset:4px}
   .hero-artifact .avail-detail{
     margin:20px 0 0;font-size:14px;line-height:1.6;color:#ffdfc9;max-width:62ch;
