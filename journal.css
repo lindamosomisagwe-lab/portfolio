@@ -11,9 +11,7 @@ font-family:var(--sans);outline:none;user-select:none;-webkit-user-select:none;o
 .journal-meta{display:inline-flex;align-items:center;gap:.45em;margin-top:10px;font-size:1rem;font-weight:700;line-height:1.5;color:var(--plum);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px}
 .journal-stage{position:relative;touch-action:pan-y;cursor:grab;margin-top:16px}
 .journal-stage[data-drag]{cursor:grabbing}
-.journal-floor{position:absolute;left:50%;top:50%;width:calc(var(--jsc-w) * 1.4);height:calc(var(--jsc-h) * .5);
-transform:translate(-50%,calc(var(--jsc-h) * .28));background:var(--tint);opacity:.9;
-filter:blur(calc(var(--jsc-w) * .03));border-radius:calc(var(--jsc-w) * .04);pointer-events:none}
+.journal-floor{display:none}
 .journal-view{position:absolute;inset:0;perspective:calc(var(--jsc-w) * 2.3);perspective-origin:50% 46%}
 .journal-scene{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
 .jsc-item{position:absolute;left:0;top:0;transform-style:preserve-3d;visibility:hidden}

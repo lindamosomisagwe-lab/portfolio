@@ -61,16 +61,62 @@ document.addEventListener('DOMContentLoaded', function () {
     updateDots();
   });
 
-  document.querySelectorAll('.expand-btn').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var detail = btn.nextElementSibling;
-      if (!detail || !detail.classList.contains('card-detail')) return;
-      var hidden = detail.hidden;
-      detail.hidden = !hidden;
-      btn.setAttribute('aria-expanded', hidden ? 'true' : 'false');
-      btn.textContent = hidden ? 'Show less -' : 'Tap for detail +';
+  /* Work card modal popup */
+  (function() {
+    var overlay = document.createElement('div');
+    overlay.id = 'card-modal-overlay';
+    overlay.style.cssText = 'display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);overflow-y:auto;padding:40px 16px;';
+    var modal = document.createElement('div');
+    modal.id = 'card-modal';
+    modal.style.cssText = 'background:#fff;max-width:600px;margin:0 auto;border-radius:20px;padding:36px 32px 32px;position:relative;box-shadow:0 24px 64px rgba(0,0,0,.3);';
+    var closeBtn = document.createElement('button');
+    closeBtn.id = 'card-modal-close';
+    closeBtn.innerHTML = '&times;';
+    closeBtn.setAttribute('aria-label', 'Close');
+    closeBtn.style.cssText = 'position:absolute;top:16px;right:18px;background:none;border:none;font-size:28px;line-height:1;cursor:pointer;color:#666;padding:4px 8px;';
+    modal.appendChild(closeBtn);
+    var modalBody = document.createElement('div');
+    modalBody.id = 'card-modal-body';
+    modal.appendChild(modalBody);
+    overlay.appendChild(modal);
+    document.body.appendChild(overlay);
+
+    function openModal(card, btn) {
+      var title = card.querySelector('h3');
+      var kicker = card.querySelector('.think-kicker, .kicker, [class*="kicker"]');
+      var detail = card.querySelector('.card-detail');
+      var html = '';
+      if (kicker) html += '<p style="font-size:.85rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8b6f5c;margin:0 0 8px;">' + kicker.innerHTML + '</p>';
+      if (title) html += '<h2 style="font-size:1.5rem;font-weight:800;margin:0 0 20px;line-height:1.2;">' + title.innerHTML + '</h2>';
+      if (detail) {
+        var clone = detail.cloneNode(true);
+        clone.hidden = false;
+        clone.style.cssText = 'margin:0;border:none;padding:0;';
+        html += clone.outerHTML;
+      }
+      modalBody.innerHTML = html;
+      overlay.style.display = 'block';
+      document.body.style.overflow = 'hidden';
+      closeBtn.focus();
+    }
+
+    function closeModal() {
+      overlay.style.display = 'none';
+      document.body.style.overflow = '';
+    }
+
+    closeBtn.addEventListener('click', closeModal);
+    overlay.addEventListener('click', function(e) { if (e.target === overlay) closeModal(); });
+    document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeModal(); });
+
+    document.querySelectorAll('.expand-btn').forEach(function (btn) {
+      btn.textContent = 'See detail +';
+      btn.addEventListener('click', function () {
+        var card = btn.closest('.work-card, .deck-card, article');
+        openModal(card, btn);
+      });
     });
-  });
+  })();
   var certToggle = document.getElementById('cert-toggle');
   var certDetail = document.getElementById('cert-detail');
   if (certToggle && certDetail) {
