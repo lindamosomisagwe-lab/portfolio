@@ -27,3 +27,20 @@
 .news-photo img{height:200px}
 .news-photo-empty{height:200px}
 }
+
+/* Colour variety, Dec 7 2026. Light only, same palette as the main site.
+   Issue cards cycle soft tints, meta labels cycle forest, vermilion and
+   marigold deep, empty photo areas cycle tints too. All colours from :root. */
+.news-hero{background:var(--marigold-soft)}
+.news-card:nth-child(3n+1){background:var(--card)}
+.news-card:nth-child(3n+2){background:var(--cream-soft)}
+.news-card:nth-child(3n){background:var(--forest-soft)}
+.news-card:nth-child(3n+1) .news-meta{color:var(--verm)}
+.news-card:nth-child(3n+2) .news-meta{color:var(--forest)}
+.news-card:nth-child(3n) .news-meta{color:var(--marigold-deep)}
+.news-card:nth-child(3n+1) .news-photo-empty{background:var(--verm-soft)}
+.news-card:nth-child(3n+2) .news-photo-empty{background:var(--marigold-soft)}
+.news-card:nth-child(3n) .news-photo-empty{background:var(--forest-soft)}
+.news-card:nth-child(3n+1) .news-photo-empty span{color:var(--verm)}
+.news-card:nth-child(3n+2) .news-photo-empty span{color:var(--marigold-deep)}
+.news-card:nth-child(3n) .news-photo-empty span{color:var(--forest)}

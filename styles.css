@@ -1,10 +1,11 @@
-/* Clean, calm visual system. Dec 7 2026. Clarity pass: photos are the visual, 220-260px tall, text cut by half.
-   Principles: one hierarchy, lots of breathing space, neutral paper and ink,
-   two accents only (forest green for structure, vermilion for the one action),
-   1px hairlines, no hard offset shadows, no pills or badges that carry no information. */
+/* Clean visual system. Dec 7 2026. Clarity pass: photos are the visual, 220-260px tall, text cut by half.
+   Colour pass Dec 7: light colour variety, sections in soft tints of marigold, forest, vermilion and cream,
+   accents varied by card and section, still sleek, 1px hairlines, no hard offset shadows, no dark sections. */
 :root{
 --paper:#FBF9F4; --tint:#F3EFE6; --card:#FFFFFF; --ink:#1A1712; --ink-2:#5C554A;
---line:#E3DDD0; --forest:#0F3D2E; --verm:#C93A12;
+--line:#E3DDD0; --forest:#0F3D2E; --verm:#C93A12; --verm-bright:#E63B12;
+--cream:#FFF6E3; --cream-soft:#FFF9E8; --marigold:#FFC800; --marigold-soft:#FFF3C4; --marigold-deep:#7A5C00;
+--forest-soft:#E2EDE3; --verm-soft:#FBE7DC; --verm-tint:#FDEFE7;
 --display:'Fraunces',Georgia,serif; --sans:'Inter',system-ui,sans-serif;
 }
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
@@ -33,6 +34,7 @@ a{color:inherit}
 .menu-toggle span{display:block;width:22px;height:2px;background:var(--ink)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:500;font-size:.95rem;border-radius:980px;padding:12px 22px;border:1px solid var(--line);cursor:pointer;background:var(--card);color:var(--ink)}
 .btn-primary{background:var(--verm);border-color:var(--verm);color:#fff}
+.btn-ghost{background:var(--card);border-color:var(--forest);color:var(--forest)}
 .btn:hover{opacity:.88}
 /* Hero: compact, one phone screen */
 .hero{padding:32px 0 32px;border-bottom:1px solid var(--line)}
@@ -174,3 +176,56 @@ a{color:inherit}
 .skills-photos{grid-template-columns:1fr;gap:20px}
 .skills-photo img{height:240px}
 }
+
+/* Colour variety, Dec 7 2026. Light only, no dark sections. Each section has
+   its own soft tint, labels and proof numbers are coloured, card kickers cycle
+   forest, vermilion and marigold deep. All colours come from :root above. */
+#what-i-do{background:var(--marigold-soft)}
+#work{background:var(--paper)}
+#journal{background:var(--cream)}
+#skills{background:var(--forest-soft)}
+#thinking{background:var(--paper)}
+#education{background:var(--verm-tint)}
+#contact{background:var(--cream-soft)}
+#what-i-do .section-label{color:var(--marigold-deep)}
+#work .section-label{color:var(--verm)}
+#journal .section-label{color:var(--marigold-deep)}
+#skills .section-label{color:var(--forest)}
+#thinking .section-label{color:var(--verm)}
+#education .section-label{color:var(--verm)}
+#contact .section-label{color:var(--forest)}
+.hero-kicker{color:var(--forest)}
+.hero-proof>div:nth-child(1) .proof-num{color:var(--verm)}
+.hero-proof>div:nth-child(2) .proof-num{color:var(--forest)}
+.hero-proof>div:nth-child(3) .proof-num{color:var(--marigold-deep)}
+.hero-proof>div:nth-child(4) .proof-num{color:var(--verm-bright)}
+.deck-card:nth-child(3n+1) .card-kicker,.deck-card:nth-child(3n+1) .think-kicker{color:var(--verm)}
+.deck-card:nth-child(3n+2) .card-kicker,.deck-card:nth-child(3n+2) .think-kicker{color:var(--forest)}
+.deck-card:nth-child(3n) .card-kicker,.deck-card:nth-child(3n) .think-kicker{color:var(--marigold-deep)}
+.work-card:nth-child(3n+1) .proof-num{color:var(--verm)}
+.work-card:nth-child(3n+2) .proof-num{color:var(--forest)}
+.work-card:nth-child(3n) .proof-num{color:var(--marigold-deep)}
+#what-i-do .deck-card{background:var(--card)}
+#what-i-do .deck-card:nth-child(1) h3{color:var(--forest)}
+#what-i-do .deck-card:nth-child(2) h3{color:var(--verm)}
+#what-i-do .deck-card:nth-child(3) h3{color:var(--marigold-deep)}
+.skill-group:nth-of-type(2) h3{color:var(--verm)}
+.skill-group:nth-of-type(3) h3{color:var(--forest)}
+.skill-group:nth-of-type(4) h3{color:var(--marigold-deep)}
+.skill-group:nth-of-type(2) .chips span{background:var(--verm-soft);color:var(--ink)}
+.skill-group:nth-of-type(3) .chips span{background:var(--card);color:var(--ink)}
+.skill-group:nth-of-type(4) .chips span{background:var(--marigold-soft);color:var(--ink)}
+.skills-note strong{color:var(--forest)}
+.photo-strip figure:nth-child(3n+1){background:var(--cream)}
+.photo-strip figure:nth-child(3n+2){background:var(--card)}
+.photo-strip figure:nth-child(3n){background:var(--forest-soft)}
+.edu-banner img{background:var(--cream)}
+#education .edu-grid h3{color:var(--forest)}
+#education .edu-grid h3:nth-of-type(2){color:var(--verm)}
+.contact-links .btn-ghost:nth-child(2){background:var(--marigold);border-color:var(--marigold);color:var(--ink)}
+.site-footer{background:var(--forest);color:#fff;border-top:none}
+.site-footer a{color:#fff}
+.dots button.active{background:var(--verm)}
+.journal-dots button.active{background:var(--verm)}
+.linkedin-note a{color:var(--verm)}
+.expand-btn{color:var(--verm)}
