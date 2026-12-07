@@ -287,7 +287,9 @@ a{color:inherit}
 
   .hero-artifact .name-row{
     display:flex;align-items:center;gap:22px;
-    margin-top:16px;
+    margin-top:0;
+    position:relative;
+    z-index:1;
     transform:translateX(calc(var(--pull,0) * -46px));
     transition:transform .18s linear;
   }
@@ -313,19 +315,21 @@ a{color:inherit}
     to{opacity:1;transform:translateY(0) rotate(0) scale(1)}
   }
   .hero-artifact .portrait{
-    flex:none;
-    width:clamp(200px, 24vw, 280px);
-    aspect-ratio:3/4.1;
+    display:block;
+    width:clamp(160px, 20vw, 220px);
+    aspect-ratio:1/1;
     border-radius:999px;
     overflow:hidden;
-    border:3px solid var(--ha-cream);
-    box-shadow:0 14px 34px rgba(0,0,0,.35);
-    margin:0;
+    border:4px solid var(--ha-cream);
+    box-shadow:0 14px 42px rgba(0,0,0,.5), 0 0 0 8px rgba(255,246,232,.1);
+    margin:0 0 -52px 0;
+    position:relative;
+    z-index:2;
     opacity:0;
-    animation:portraitIn .8s ease .5s forwards;
-    transform:rotate(3deg);
+    animation:portraitIn .8s ease .3s forwards;
+    transform:rotate(2deg);
   }
-  @keyframes portraitIn{from{opacity:0;transform:rotate(3deg) translateY(16px)}to{opacity:1;transform:rotate(3deg) translateY(0)}}
+  @keyframes portraitIn{from{opacity:0;transform:rotate(2deg) translateY(20px) scale(.92)}to{opacity:1;transform:rotate(2deg) translateY(0) scale(1)}}
   .hero-artifact .portrait img{width:100%;height:100%;object-fit:cover;object-position:center center}
 
   .hero-artifact .headline{
@@ -343,7 +347,6 @@ a{color:inherit}
     transform:translateX(calc(var(--pull,0) * 40px));
     transition:transform .18s linear;
   }
-  .hero-artifact .headline-row .portrait{margin:0}
   .hero-artifact .headline em{color:var(--ha-gold);font-style:italic}
   .hero-artifact .sub{
     font-size:clamp(16px,2.4vw,19px);
