@@ -82,3 +82,98 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 });
+
+/* Helix Ribbon Hero, hero only. */
+(function () {
+  var stage = document.getElementById('helix-stage');
+  var ribbonWrap = document.getElementById('helix-ribbon-wrap');
+  var ribbon = document.getElementById('helix-ribbon');
+  if (!stage || !ribbonWrap || !ribbon) return;
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var names = ['Stratum AI', 'Mozaic Bags', "Linda's Kitchen", 'Opportunity Hub', 'Go Yapp', 'Tech Safari'];
+  var countEl = document.getElementById('helix-count');
+  var cards = Array.prototype.slice.call(ribbon.querySelectorAll('.helix-card'));
+  function cardStep() {
+    if (!cards.length) return 320;
+    var gap = 20;
+    return cards[0].offsetWidth + gap;
+  }
+  function tilt() {
+    var centre = ribbon.scrollLeft + ribbon.clientWidth / 2;
+    cards.forEach(function (card) {
+      var c = card.offsetLeft + card.offsetWidth / 2;
+      var d = (c - centre) / 10;
+      var ry = Math.max(-28, Math.min(28, d));
+      var sc = 1 - Math.min(Math.abs(d) / 400, 0.12);
+      card.style.setProperty('--ry', ry.toFixed(1) + 'deg');
+      card.style.setProperty('--sc', sc.toFixed(3));
+    });
+    var idx = Math.round(ribbon.scrollLeft / cardStep());
+    idx = Math.max(0, Math.min(idx, cards.length - 1));
+    if (countEl) countEl.textContent = (idx + 1) + ' of 6, ' + names[idx];
+  }
+  ribbon.addEventListener('scroll', function () { tilt(); }, { passive: true });
+  window.addEventListener('resize', tilt);
+  tilt();
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { stage.classList.toggle('pulled', e.isIntersecting); });
+    }, { threshold: 0.25 }).observe(ribbonWrap);
+  }
+  var prev = document.getElementById('helix-prev');
+  var next = document.getElementById('helix-next');
+  var pauseBtn = document.getElementById('helix-pause');
+  var paused = reduced;
+  if (prev) prev.addEventListener('click', function () { ribbon.scrollBy({ left: -cardStep(), behavior: 'smooth' }); });
+  if (next) next.addEventListener('click', function () { ribbon.scrollBy({ left: cardStep(), behavior: 'smooth' }); });
+  if (pauseBtn) {
+    if (reduced) { pauseBtn.textContent = 'Spin off, reduced motion'; pauseBtn.setAttribute('aria-pressed', 'true'); }
+    pauseBtn.addEventListener('click', function () {
+      paused = !paused;
+      pauseBtn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+      pauseBtn.textContent = paused ? 'Resume spin' : 'Pause spin';
+    });
+  }
+  var dragging = false, startX = 0, startLeft = 0, moved = 0, lastX = 0, lastT = 0, vel = 0;
+  ribbon.addEventListener('pointerdown', function (e) {
+    dragging = true; moved = 0; vel = 0; startX = e.clientX; lastX = e.clientX; lastT = Date.now(); startLeft = ribbon.scrollLeft;
+    ribbon.classList.add('dragging');
+  });
+  ribbon.addEventListener('pointermove', function (e) {
+    if (!dragging) return;
+    var dx = e.clientX - startX;
+    moved = Math.max(moved, Math.abs(dx));
+    var now = Date.now();
+    vel = (e.clientX - lastX) / Math.max(1, now - lastT);
+    lastX = e.clientX; lastT = now;
+    ribbon.scrollLeft = startLeft - dx;
+  });
+  function endDrag() {
+    if (!dragging) return;
+    dragging = false; ribbon.classList.remove('dragging');
+    if (Math.abs(vel) > 0.4) {
+      var target = ribbon.scrollLeft - vel * 220;
+      ribbon.scrollTo({ left: Math.max(0, target), behavior: 'smooth' });
+    } else if (moved > 10) {
+      ribbon.scrollTo({ left: Math.round(ribbon.scrollLeft / cardStep()) * cardStep(), behavior: 'smooth' });
+    }
+  }
+  ribbon.addEventListener('pointerup', endDrag);
+  ribbon.addEventListener('pointercancel', endDrag);
+  ribbon.addEventListener('pointerleave', endDrag);
+  ribbon.addEventListener('click', function (e) { if (moved > 10) { e.preventDefault(); e.stopPropagation(); } }, true);
+  ribbon.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { ribbon.scrollBy({ left: cardStep(), behavior: 'smooth' }); }
+    if (e.key === 'ArrowLeft') { ribbon.scrollBy({ left: -cardStep(), behavior: 'smooth' }); }
+  });
+  if (!reduced) {
+    setInterval(function () {
+      if (paused || dragging || document.hidden) return;
+      if (ribbon.scrollLeft + ribbon.clientWidth >= ribbon.scrollWidth - 10) {
+        ribbon.scrollTo({ left: 0, behavior: 'smooth' });
+      } else {
+        ribbon.scrollBy({ left: cardStep(), behavior: 'smooth' });
+      }
+    }, 3400);
+  }
+})();

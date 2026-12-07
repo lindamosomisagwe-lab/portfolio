@@ -1,46 +1,30 @@
-/* Newsletter page. Same clean system as the main site: paper, ink, forest and
-   vermilion only, hairline borders, lots of white space. One issue card per row
-   on mobile, 2 per row on tablet, 3 per row on desktop. Photo first, then
-   title, date, one short summary, one takeaway. */
+/* Newsletter page, Themes Dec 7 2026. Burgundy page, cream cards,
+   plum headings, magenta accents, script accents, same as the main site.
+   One issue card per row on mobile, 2 tablet, 3 desktop. */
 .news-hero{padding-bottom:24px}
+.news-hero .container{background:var(--burgundy-deep);color:var(--cream)}
+.news-hero .huge{color:var(--cream)}
+.news-hero .news-note{color:#E8CFC8}
 .news-note{color:var(--ink-2);font-size:.92rem;max-width:62ch;margin-top:18px;line-height:1.65}
 .news-grid{display:grid;grid-template-columns:1fr;gap:20px;align-items:stretch}
-.news-card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;height:100%}
-/* Issues with no photo get the same height thumbnail area, in neutral
-   tint, so every card in a row starts at the same top. No photo invented. */
-.news-photo-empty{height:180px;background:var(--tint);display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--line)}
-.news-photo-empty span{font-size:.85rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--forest)}
+.news-card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;height:100%;box-shadow:0 8px 20px rgba(46,15,36,.10)}
+.news-card:nth-child(3n+2){background:var(--magenta-tint)}
+.news-card:nth-child(3n){background:var(--rose-soft)}
+.news-card h3{color:var(--plum)}
+.news-photo-empty{height:180px;background:var(--magenta-soft);display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--line)}
+.news-photo-empty span{font-size:.85rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--magenta)}
 .news-photo{margin:0}
 .news-photo img{width:100%;height:180px;object-fit:cover;object-position:center 20%;display:block}
 .news-body{padding:20px;display:flex;flex-direction:column;gap:10px}
-.news-meta{font-size:.75rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
-.news-card h3{font-family:var(--display);font-size:1.3rem;font-weight:500;line-height:1.25}
+.news-meta{font-size:.75rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--magenta)}
+.news-card h3{font-family:var(--display);font-size:1.3rem;font-weight:600;line-height:1.25}
 .news-card p{font-size:.95rem;line-height:1.65;color:var(--ink-2)}
 .news-card p.news-takeaway{color:var(--ink)}
-.news-card a{color:var(--verm);font-weight:600;text-decoration:none}
+.news-card a{color:var(--burgundy);font-weight:600;text-decoration:none}
 .news-card a:hover{text-decoration:underline}
-@media (min-width:700px){
-.news-grid{grid-template-columns:repeat(2,1fr)}
-}
-@media (min-width:1000px){
-.news-grid{grid-template-columns:repeat(3,1fr)}
-.news-photo img{height:200px}
-.news-photo-empty{height:200px}
-}
-
-/* Colour variety, Dec 7 2026. Light only, same palette as the main site.
-   Issue cards cycle soft tints, meta labels cycle forest, vermilion and
-   marigold deep, empty photo areas cycle tints too. All colours from :root. */
-.news-hero{background:var(--marigold-soft)}
-.news-card:nth-child(3n+1){background:var(--card)}
-.news-card:nth-child(3n+2){background:var(--cream-soft)}
-.news-card:nth-child(3n){background:var(--forest-soft)}
-.news-card:nth-child(3n+1) .news-meta{color:var(--verm)}
-.news-card:nth-child(3n+2) .news-meta{color:var(--forest)}
-.news-card:nth-child(3n) .news-meta{color:var(--marigold-deep)}
-.news-card:nth-child(3n+1) .news-photo-empty{background:var(--verm-soft)}
-.news-card:nth-child(3n+2) .news-photo-empty{background:var(--marigold-soft)}
-.news-card:nth-child(3n) .news-photo-empty{background:var(--forest-soft)}
-.news-card:nth-child(3n+1) .news-photo-empty span{color:var(--verm)}
-.news-card:nth-child(3n+2) .news-photo-empty span{color:var(--marigold-deep)}
-.news-card:nth-child(3n) .news-photo-empty span{color:var(--forest)}
+.news-card:nth-child(3n+2) .news-meta{color:var(--burgundy)}
+.news-card:nth-child(3n) .news-meta{color:var(--magenta)}
+.news-card:nth-child(3n+2) .news-photo-empty{background:var(--rose-soft)}
+.news-card:nth-child(3n) .news-photo-empty{background:var(--magenta-tint)}
+@media (min-width:700px){.news-grid{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1000px){.news-grid{grid-template-columns:repeat(3,1fr)}.news-photo img{height:200px}.news-photo-empty{height:200px}}
