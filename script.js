@@ -46,8 +46,38 @@ document.addEventListener('DOMContentLoaded', function () {
         d.classList.toggle('active', i === index);
       });
     }
-    deck.addEventListener('scroll', updateDots, { passive: true });
-    window.addEventListener('resize', updateDots);
+    /* Visible-only equalisation. Flex stretch made every card as tall as
+       the tallest card in the whole deck, leaving about 300px of empty
+       white in short cards. Here only the cards at least half visible
+       right now share a height, set to the tallest of that visible set.
+       Hidden cards never set the height. The metric is no longer pinned
+       to the bottom (see styles.css), so it sits right under the text. */
+    var eqRaf = 0;
+    function equalizeVisible() {
+      eqRaf = 0;
+      var deckRect = deck.getBoundingClientRect();
+      cards.forEach(function (c) { c.style.height = ''; });
+      var visible = [];
+      cards.forEach(function (c) {
+        var r = c.getBoundingClientRect();
+        var overlap = Math.min(r.right, deckRect.right) - Math.max(r.left, deckRect.left);
+        if (overlap >= r.width * 0.5) visible.push(c);
+      });
+      if (!visible.length) return;
+      var maxH = 0;
+      visible.forEach(function (c) { maxH = Math.max(maxH, c.offsetHeight); });
+      visible.forEach(function (c) { c.style.height = maxH + 'px'; });
+    }
+    function scheduleEqualize() {
+      if (!eqRaf) eqRaf = requestAnimationFrame(equalizeVisible);
+    }
+    deck.addEventListener('scroll', function () { updateDots(); scheduleEqualize(); }, { passive: true });
+    window.addEventListener('resize', function () { updateDots(); scheduleEqualize(); });
+    window.addEventListener('load', scheduleEqualize);
+    deck.querySelectorAll('img').forEach(function (img) {
+      img.addEventListener('load', scheduleEqualize);
+    });
+    scheduleEqualize();
     if (prevBtn) {
       prevBtn.addEventListener('click', function () {
         deck.scrollBy({ left: -cardWidth(), behavior: 'smooth' });
@@ -69,6 +99,11 @@ document.addEventListener('DOMContentLoaded', function () {
       detail.hidden = !hidden;
       btn.setAttribute('aria-expanded', hidden ? 'true' : 'false');
       btn.textContent = hidden ? 'Show less -' : 'Tap for detail +';
+      requestAnimationFrame(function () {
+        document.querySelectorAll('[data-deck]').forEach(function (d) {
+          d.dispatchEvent(new Event('scroll'));
+        });
+      });
     });
   });
   var certToggle = document.getElementById('cert-toggle');

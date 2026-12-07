@@ -46,7 +46,7 @@
   }
 
   function settle(pos, velocity, n) {
-    return clamp(Math.round(pos + clamp(velocity * 0.18, -1.5, 1.5)), 0, Math.max(0, n - 1));
+    return clamp(Math.round(pos + clamp(velocity * 0.18, -0.49, 0.49)), 0, Math.max(0, n - 1));
   }
 
   function durationFor(steps) {
@@ -337,7 +337,7 @@
       if (e.button !== 0 || n < 1) return;
       stopTouch();
       tween = null;
-      drag = { id: e.pointerId, x: e.clientX, from: pos, lastX: e.clientX, lastT: e.timeStamp, v: 0, moved: false };
+      drag = { id: e.pointerId, x: e.clientX, from: pos, start: Math.round(pos), dx: 0, lastX: e.clientX, lastT: e.timeStamp, v: 0, moved: false };
     });
     stage.addEventListener('pointermove', function (e) {
       var d = drag;
@@ -349,11 +349,14 @@
         try { stage.setPointerCapture(e.pointerId); } catch (err) {}
       }
       if (!d.moved) return;
+      d.dx = dx;
       var dt = Math.max(1, e.timeStamp - d.lastT);
       d.v = d.v * 0.6 + (-(e.clientX - d.lastX) / (width * 0.42) / (dt / 1000)) * 0.4;
       d.lastX = e.clientX;
       d.lastT = e.timeStamp;
-      pos = clamp(d.from - dx / (width * 0.42), -0.3, n - 0.7);
+      /* One swipe moves exactly one spread: clamp the live position to
+         one spread either side of the spread the drag started on. */
+      pos = clamp(d.from - dx / (width * 0.42), Math.max(0, d.start - 1), Math.min(n - 1, d.start + 1));
       kick();
     });
     function endDrag(e) {
@@ -361,7 +364,11 @@
       if (!d || d.id !== e.pointerId) return;
       drag = null;
       stage.removeAttribute('data-drag');
-      if (d.moved) { go(settle(pos, d.v, n), easeOut); return; }
+      if (d.moved) {
+        var step = (Math.abs(d.dx) >= 48 || Math.abs(d.v) >= 1.2) ? (d.dx < 0 ? 1 : -1) : 0;
+        go(clamp(d.start + step, 0, n - 1), easeOut);
+        return;
+      }
       var hit = e.target.closest ? e.target.closest('[data-i]') : null;
       var i = hit ? Number(hit.getAttribute('data-i')) : target;
       go(i);

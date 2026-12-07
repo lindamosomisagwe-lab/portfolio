@@ -49,14 +49,14 @@ clip-path:polygon(0 3%,7% 0,18% 2%,31% 0,46% 2%,60% 0,74% 2%,88% 0,100% 2%,99% 1
 .jsc-note b{display:block;font-weight:600;font-size:calc(var(--jsc-w) * .048);margin-bottom:.12em}
 .jsc-note span{display:block;font-size:calc(var(--jsc-w) * .028)}
 .jsc-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.journal-bar{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:20px}
+.journal-bar{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:12px}
 .journal-bar button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);
 font-size:1.3rem;line-height:1;cursor:pointer;color:var(--ink)}
 .journal-bar button:hover{border-color:var(--forest)}
 .journal-dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
 .journal-dots button{width:8px;height:8px;border-radius:50%;border:none;padding:0;background:var(--line);cursor:pointer}
 .journal-dots button.active{background:var(--forest)}
-.journal-label{text-align:center;font-size:.85rem;color:var(--ink-2);margin-top:14px}
+.journal-label{text-align:center;font-size:.85rem;color:var(--ink-2);margin-top:10px}
 .journal-hint{text-align:center}
 @media (prefers-reduced-motion: reduce){
 .journal-bar button{transition:none}

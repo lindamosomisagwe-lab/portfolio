@@ -2,13 +2,17 @@
    vermilion only, hairline borders, lots of white space. One issue card per row
    on mobile, 2 per row on tablet, 3 per row on desktop. Photo first, then
    title, date, one short summary, one takeaway. */
-.news-hero{padding-bottom:32px}
+.news-hero{padding-bottom:24px}
 .news-note{color:var(--ink-2);font-size:.92rem;max-width:62ch;margin-top:18px;line-height:1.65}
-.news-grid{display:grid;grid-template-columns:1fr;gap:20px}
-.news-card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.news-grid{display:grid;grid-template-columns:1fr;gap:20px;align-items:stretch}
+.news-card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;height:100%}
+/* Issues with no photo get the same height thumbnail area, in neutral
+   tint, so every card in a row starts at the same top. No photo invented. */
+.news-photo-empty{height:180px;background:var(--tint);display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--line)}
+.news-photo-empty span{font-size:.85rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--forest)}
 .news-photo{margin:0}
 .news-photo img{width:100%;height:180px;object-fit:cover;object-position:center 20%;display:block}
-.news-body{padding:24px;display:flex;flex-direction:column;gap:10px}
+.news-body{padding:20px;display:flex;flex-direction:column;gap:10px}
 .news-meta{font-size:.74rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--forest)}
 .news-card h3{font-family:var(--display);font-size:1.25rem;font-weight:600;line-height:1.25}
 .news-card p{font-size:.95rem;line-height:1.65;color:var(--ink-2)}
@@ -21,4 +25,5 @@
 @media (min-width:1000px){
 .news-grid{grid-template-columns:repeat(3,1fr)}
 .news-photo img{height:200px}
+.news-photo-empty{height:200px}
 }
