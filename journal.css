@@ -1,7 +1,7 @@
 /* Journal spread carousel, Themes Dec 7 2026: cream pages, plum and
    magenta accents, Great Vibes / Caveat handwriting, burgundy and
    magenta dots and arrows. Maths unchanged from the React original. */
-.journal-root{position:relative;width:100%;background:var(--paper);color:var(--ink);
+.journal-root{position:relative;width:100%;background:transparent;color:#fff6e8;
 font-family:var(--sans);outline:none;user-select:none;-webkit-user-select:none;overflow:hidden}
 .journal-root:focus-visible{box-shadow:inset 0 0 0 2px var(--magenta)}
 .journal-head{text-align:center;margin-bottom:8px;padding:8px 20px 0}
@@ -25,7 +25,7 @@ box-shadow:0 1px 0 rgba(255,255,255,.35) inset}
 .jsc-sheet{position:absolute;top:0;width:var(--jsc-w);height:var(--jsc-h);pointer-events:none}
 .jsc-page[data-side="l"] > .jsc-sheet{left:0}
 .jsc-page[data-side="r"] > .jsc-sheet{left:calc(var(--jsc-w) * -.5)}
-.jsc-bg{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;display:block}
+.jsc-bg{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;display:block;filter:contrast(1.08) saturate(1.1)}
 .jsc-gutter{position:absolute;inset:0}
 .jsc-page[data-side="l"] .jsc-gutter{background:linear-gradient(90deg,rgba(255,255,255,0) 82%,rgba(20,18,30,.08) 93%,rgba(20,18,30,.26))}
 .jsc-page[data-side="r"] .jsc-gutter{background:linear-gradient(270deg,rgba(255,255,255,0) 82%,rgba(20,18,30,.08) 93%,rgba(20,18,30,.26))}
@@ -53,7 +53,7 @@ font-size:1.3rem;line-height:1;cursor:pointer;color:var(--burgundy)}
 .journal-dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
 .journal-dots button{width:8px;height:8px;border-radius:50%;border:none;padding:0;background:var(--line);cursor:pointer}
 .journal-dots button.active{background:var(--magenta)}
-.journal-label{text-align:center;font-size:.95rem;line-height:1.5;color:var(--ink);margin-top:10px;padding:0 20px}
+.journal-label{text-align:center;font-size:.95rem;line-height:1.5;color:#ffeedd;margin-top:10px;padding:0 20px}
 .journal-hint{text-align:center}
 @media (prefers-reduced-motion: reduce){
 .journal-bar button{transition:none}

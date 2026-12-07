@@ -121,7 +121,10 @@ a{color:inherit}
 #contact .btn-primary{background:var(--magenta);border-color:var(--magenta)}
 #contact .btn-ghost{background:transparent;border-color:var(--cream);color:var(--cream)}
 .section-contact{border-top:none}
-.contact-inner{max-width:none}
+.contact-inner{max-width:none;text-align:center}
+#contact .section-intro{margin-left:auto;margin-right:auto}
+#contact .contact-links{justify-content:center}
+#contact .contact-photo img{margin:0 auto}
 .contact-links{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0 12px}
 .contact-links .btn-ghost:nth-child(2){background:var(--cream);border-color:var(--cream);color:var(--plum)}
 .contact-note{color:var(--ink-2);font-size:.92rem}
@@ -202,8 +205,14 @@ a{color:inherit}
 .skills-photos{grid-template-columns:1fr;gap:20px}
 .skills-photo img{height:240px}
 }
-#journal .container{background:var(--cream)}
-#journal .section-label{color:var(--magenta)}
+#journal{background:
+    radial-gradient(900px 500px at 85% -10%, rgba(255,92,138,.28), transparent 60%),
+    radial-gradient(700px 500px at -10% 30%, rgba(242,176,78,.14), transparent 55%),
+    linear-gradient(180deg, #9c1a2c 0%, #7d1120 34%, #660d1a 100%)}
+#journal .container{background:transparent;box-shadow:none;border-radius:0}
+#journal .huge{color:var(--cream)}
+#journal .section-label{color:#F2A7C3}
+#journal .section-label{color:#F2A7C3}
 
 /* Helix Ribbon Hero v2, Dec 7 2026: exact artifact preview Hero, scoped under .hero-artifact. */
 
@@ -277,7 +286,7 @@ a{color:inherit}
 
   .hero-artifact .name-row{
     display:flex;align-items:center;gap:22px;
-    margin-top:30px;
+    margin-top:16px;
     transform:translateX(calc(var(--pull,0) * -46px));
     transition:transform .18s linear;
   }
@@ -304,7 +313,7 @@ a{color:inherit}
   }
   .hero-artifact .portrait{
     flex:none;
-    width:clamp(92px, 17vw, 168px);
+    width:clamp(170px, 20vw, 220px);
     aspect-ratio:3/4.1;
     border-radius:999px;
     overflow:hidden;
@@ -324,10 +333,16 @@ a{color:inherit}
     font-size:clamp(30px, 5.6vw, 54px);
     line-height:1.12;
     max-width:19ch;
-    margin:30px 0 0;
+    margin:0;
+    flex:1;
+  }
+  .hero-artifact .headline-row{
+    display:flex;align-items:flex-end;gap:28px;
+    margin-top:14px;
     transform:translateX(calc(var(--pull,0) * 40px));
     transition:transform .18s linear;
   }
+  .hero-artifact .headline-row .portrait{margin:0}
   .hero-artifact .headline em{color:var(--ha-gold);font-style:italic}
   .hero-artifact .sub{
     font-size:clamp(16px,2.4vw,19px);
@@ -484,14 +499,19 @@ a{color:inherit}
     .hero-artifact{scroll-behavior:auto}
   }
 
+  @media (max-width:640px){
+    .hero-artifact .headline-row{flex-direction:column;align-items:flex-start;gap:16px}
+    .hero-artifact .headline-row .portrait{width:clamp(160px, 45vw, 200px);order:2}
+  }
+
 
 /* What I can do, Bounce Cards, Dec 7 2026, transplanted from artifact preview, scoped .wicd- */
 
       
 
       .wicd-section{
-        --wicd-field:#4a0e1c;
-        --wicd-field-deep:#380a15;
+        --wicd-field:#9c1a2c;
+        --wicd-field-deep:#660d1a;
         --wicd-cream:#fdf6ec;
         --wicd-cream-2:#f7ead6;
         --wicd-ink:#2b1118;
@@ -506,8 +526,8 @@ a{color:inherit}
       }
       @media (prefers-color-scheme: dark){
         .wicd-section{
-          --wicd-field:#330812;
-          --wicd-field-deep:#26060f;
+          --wicd-field:#7d1120;
+          --wicd-field-deep:#660d1a;
           --wicd-cream:#fdf6ec;
           --wicd-cream-2:#f3e3cb;
           --wicd-ink:#2b1118;
@@ -625,9 +645,9 @@ a{color:inherit}
     
 .wicd-section{
   background:
-    radial-gradient(900px 480px at 85% -10%, rgba(232,67,126,.28), transparent 60%),
-    radial-gradient(700px 420px at -10% 110%, rgba(233,161,59,.16), transparent 55%),
-    linear-gradient(160deg, var(--wicd-field) 0%, var(--wicd-field-deep) 100%);
+    radial-gradient(900px 500px at 85% -10%, rgba(255,92,138,.28), transparent 60%),
+    radial-gradient(700px 500px at -10% 30%, rgba(242,176,78,.14), transparent 55%),
+    linear-gradient(180deg, #9c1a2c 0%, #7d1120 34%, #660d1a 100%);
   color:var(--wicd-cream);
   border-radius:0;
 }

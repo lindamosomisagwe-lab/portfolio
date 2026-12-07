@@ -37,7 +37,7 @@
     var fold = a * a;
     var left = p > 0 ? OPEN + (FOLD - OPEN) * fold : OPEN + (SIDE - OPEN) * a;
     var right = p < 0 ? -(OPEN + (FOLD - OPEN) * fold) : -(OPEN + (SIDE - OPEN) * a);
-    var shade = function (deg) { return clamp((Math.abs(deg) - OPEN) / 95, 0, 0.62); };
+    var shade = function (deg) { return clamp((Math.abs(deg) - OPEN) / 95, 0, 0.28); };
     return {
       x: x, z: z, left: left, right: right,
       shadeLeft: shade(left), shadeRight: shade(right),
