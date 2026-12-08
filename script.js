@@ -68,7 +68,7 @@ document.addEventListener('DOMContentLoaded', function () {
     overlay.style.cssText = 'display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);overflow-y:auto;padding:40px 16px;';
     var modal = document.createElement('div');
     modal.id = 'card-modal';
-    modal.style.cssText = 'background:#fff;max-width:600px;margin:0 auto;border-radius:20px;padding:36px 32px 32px;position:relative;box-shadow:0 24px 64px rgba(0,0,0,.3);';
+    modal.style.cssText = 'background:#fff;color:#1a0810;max-width:600px;margin:0 auto;border-radius:20px;padding:36px 32px 32px;position:relative;box-shadow:0 24px 64px rgba(0,0,0,.3);';
     var closeBtn = document.createElement('button');
     closeBtn.id = 'card-modal-close';
     closeBtn.innerHTML = '&times;';
@@ -87,11 +87,11 @@ document.addEventListener('DOMContentLoaded', function () {
       var detail = card.querySelector('.card-detail');
       var html = '';
       if (kicker) html += '<p style="font-size:.85rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8b6f5c;margin:0 0 8px;">' + kicker.innerHTML + '</p>';
-      if (title) html += '<h2 style="font-size:1.5rem;font-weight:800;margin:0 0 20px;line-height:1.2;">' + title.innerHTML + '</h2>';
+      if (title) html += '<h2 style="font-size:1.5rem;font-weight:800;margin:0 0 20px;line-height:1.2;color:#1a0810;">' + title.innerHTML + '</h2>';
       if (detail) {
         var clone = detail.cloneNode(true);
         clone.hidden = false;
-        clone.style.cssText = 'margin:0;border:none;padding:0;';
+        clone.style.cssText = 'margin:0;border:none;padding:0;color:#1a0810;';
         html += clone.outerHTML;
       }
       modalBody.innerHTML = html;
