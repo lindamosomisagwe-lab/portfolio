@@ -119,7 +119,7 @@ a{color:inherit}
 #contact .huge{color:var(--cream)}
 #contact .section-intro{color:#E8CFC8}
 #contact .contact-note{color:#E8CFC8}
-#contact .btn-primary{background:var(--magenta);border-color:var(--magenta)}
+#contact .btn-primary{background:var(--magenta);border-color:var(--magenta);color:#fff}
 #contact .btn-ghost{background:transparent;border-color:var(--cream);color:var(--cream)}
 .section-contact{border-top:none}
 .contact-inner{max-width:none;text-align:center}
@@ -800,3 +800,7 @@ body .chips span{
 .btn-primary{background:#fff6e8;border-color:#fff6e8;color:#7d1120;}
 .btn-ghost{background:transparent;border-color:rgba(255,246,232,.35);color:#fff6e8;}
 .deck-card.alt{background:#1e0a13;}
+
+/* Education photo strip — fix face cropping on figure 1 and 3 */
+#education .photo-strip figure:nth-child(1) img{object-position:top center}
+#education .photo-strip figure:nth-child(3) img{object-position:top center}
