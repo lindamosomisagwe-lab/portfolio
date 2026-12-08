@@ -20,7 +20,8 @@
 }
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{background:#7d1120;color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{background:transparent;color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html{min-height:100%;background:linear-gradient(180deg,#9c1a2c 0%,#7d1120 28%,#6e1020 60%,#5c0d1a 100%)}
 img{max-width:100%;display:block}
 a{color:inherit}
 ::selection{background:var(--magenta);color:#fff}
@@ -261,9 +262,8 @@ a{color:inherit}
     flex-direction:column;
     justify-content:space-between;
     background:
-      radial-gradient(900px 500px at 85% -10%, rgba(255,92,138,.28), transparent 60%),
-      radial-gradient(700px 500px at -10% 30%, rgba(242,176,78,.14), transparent 55%),
-      linear-gradient(180deg, var(--ha-red-bright) 0%, var(--ha-red) 34%, var(--ha-red-deep) 100%);
+      radial-gradient(900px 500px at 85% -10%, rgba(255,92,138,.18), transparent 60%),
+      radial-gradient(700px 500px at -10% 30%, rgba(242,176,78,.10), transparent 55%);
   }
   .hero-artifact .hero{
     max-width:1120px;
@@ -655,10 +655,7 @@ a{color:inherit}
       }
     
 .wicd-section{
-  background:
-    radial-gradient(900px 500px at 85% -10%, rgba(255,92,138,.28), transparent 60%),
-    radial-gradient(700px 500px at -10% 30%, rgba(242,176,78,.14), transparent 55%),
-    linear-gradient(180deg, #9c1a2c 0%, #7d1120 34%, #660d1a 100%);
+  background:transparent;
   color:var(--wicd-cream);
   border-radius:0;
 }
@@ -750,3 +747,49 @@ h2,h3,h4{color:#fff6e8}
 
 /* Journal section label (duplicate rule in original) */
 #journal .section-label{color:#f2b04e}
+
+/* =========================================================
+   Re-map dark colour tokens — all become cream on dark bg
+   ========================================================= */
+body{
+  --ink:#fff6e8;
+  --ink-2:rgba(255,246,232,.78);
+  --plum:#fff6e8;
+  --plum-soft:rgba(255,246,232,.06);
+  --burgundy:#f2b04e;
+  --cream-deep:rgba(255,246,232,.1);
+}
+
+/* Chips: frosted pill on dark, all groups */
+body .chips span{
+  background:rgba(255,246,232,.12) !important;
+  color:#fff6e8 !important;
+  border:1px solid rgba(255,246,232,.18);
+}
+/* Skills note and group headings */
+.skills-note,.skills-note strong,.skill-group h3,h3{color:#fff6e8}
+.skills-note{color:rgba(255,246,232,.78)}
+
+/* =========================================================
+   Mobile layout — portrait, padding, widths
+   ========================================================= */
+@media (max-width:768px){
+  /* Pull portrait out of absolute flow on mobile */
+  .hero-artifact .portrait{
+    position:static !important;
+    width:140px !important;
+    aspect-ratio:1/1 !important;
+    margin:20px auto 20px !important;
+    right:auto !important;
+    bottom:auto !important;
+    display:block;
+    animation:portraitIn .9s cubic-bezier(.2,1.1,.3,1) .4s forwards !important;
+  }
+  /* Reduce hero top padding on mobile */
+  .hero-artifact .hero{padding:52px 18px 0 !important}
+  /* Full width content on mobile */
+  .hero-artifact .headline-row{max-width:100% !important}
+  .hero-artifact .actions{max-width:100% !important}
+  .hero-artifact .sub{max-width:100% !important}
+  .hero-artifact .links-row{margin-bottom:40px !important}
+}
